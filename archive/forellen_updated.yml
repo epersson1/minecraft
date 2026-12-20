@@ -1,0 +1,419 @@
+CelliaGardenGuardian:
+  Id: NETHERITE_SWORD
+  Display: '&b&lCellia, Garden Guardian'
+  Lore:
+  - '&7Bulwark I'
+  - '&7Vitality V'
+  - '&b&oShe protected it with her life.'
+  - ''
+  - '&9Grants regeneration II.'
+  - ''
+  - '&9[Level 1]'
+  - '&9[Pathfinder]'
+  - '&9[Light]'
+  Model: 550
+  Enchantments:
+  - DAMAGE_ALL:1
+  - DAMAGE_ARTHROPODS:1
+  Attributes:
+    MainHand:
+      Damage: 1
+      AttackSpeed: -8%
+      Health: 1
+      MovementSpeed: +1%
+      ArmorToughness: 1
+  Options:
+    Unbreakable: true
+  Hide:
+  - HIDE_UNBREAKABLE
+  - HIDE_ARMOR_TRIM
+  - HIDE_DYE
+  - HIDE_ADDITIONAL_TOOLTIP
+BladeoftheDamned:
+  Id: NETHERITE_SWORD
+  Display: '&5&lBlade of the Damned'
+  Lore:
+  - '&5&oIt is too late for you.'
+  - ''
+  - '&9Enemies hit are weakened for'
+  - '&9five seconds.'
+  - ''
+  - '&9[Level 1]'
+  - '&9[Brawler]'
+  - '&9[Medium]'
+  Model: 178
+  Enchantments:
+  - DAMAGE_ALL:1
+  - DAMAGE_ARTHROPODS:1
+  - DAMAGE_UNDEAD:1
+  - SWEEPING_EDGE:1
+  Attributes:
+    MainHand:
+      Damage: 1
+      Health: -1
+      KnockbackResistance: 1
+      MovementSpeed: +1%
+      AttackSpeed: -42%
+  Options:
+    Unbreakable: true
+  Hide:
+  - HIDE_UNBREAKABLE
+  - HIDE_ARMOR_TRIM
+  - HIDE_DYE
+  - HIDE_ADDITIONAL_TOOLTIP
+BlazingFurnace:
+  Id: NETHERITE_SWORD
+  Display: '&5&lBlazing Furnace'
+  Lore:
+  - '&5&oAs hot as a great furnace.'
+  - ''
+  - '&9[Level 1]'
+  - '&9[Brawler]'
+  - '&9[Heavy]'
+  Model: 541
+  Enchantments:
+  - DAMAGE_ALL:1
+  - FIRE_ASPECT:1
+  - SWEEPING_EDGE:1
+  Attributes:
+    MainHand:
+      Damage: 1
+      MovementSpeed: +1%
+      Health: 1
+      AttackSpeed: -85%
+      ArmorToughness: 1
+  Options:
+    Unbreakable: true
+  Hide:
+  - HIDE_UNBREAKABLE
+  - HIDE_ARMOR_TRIM
+  - HIDE_DYE
+  - HIDE_ADDITIONAL_TOOLTIP
+ChampionHelm:
+  Id: PLAYER_HEAD
+  Display: '&1&lChampion Helm'
+  Lore:
+  - '&7Vitality II'
+  - '&1&oBow before me.'
+  - ''
+  - '&9[Level 1]'
+  - '&9[Brawler]'
+  - '&9[Helmet]'
+  Enchantments:
+  - PROTECTION_ENVIRONMENTAL:1
+  Attributes:
+    Head:
+      ArmorToughness: 1
+      Armor: 1
+      AttackSpeed: +10%
+  Options:
+    Unbreakable: true
+    SkinTexture: 
+      eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZjZhZjVkZmJlODJkMzMxYmE4ZjUwZDQ5YWQxNTVjNjM3YzI1MGQyZGViZGIwOTVkM2U2OGEwZGIxNzUxODkzZiJ9fX0=
+    PreventStacking: true
+  Hide:
+  - HIDE_UNBREAKABLE
+  - HIDE_ARMOR_TRIM
+  - HIDE_DYE
+  - HIDE_ADDITIONAL_TOOLTIP
+CrownoftheBurningRealm:
+  Id: NETHERITE_HELMET
+  Display: '&b&lCrown of the Burning Realm'
+  Lore:
+  - '&7Bulwark I'
+  - '&7Combustion V'
+  - '&b&oThe last place you could call home.'
+  - ''
+  - '&9Grants fire resistance.'
+  - ''
+  - '&9[Level 1]'
+  - '&9[Brawler]'
+  - '&9[Helmet]'
+  Enchantments:
+  - PROTECTION_ENVIRONMENTAL:1
+  Attributes:
+    Head:
+      Armor: 1
+      ArmorToughness: 1
+      Damage: 1
+      Health: 1
+      KnockbackResistance: 1
+      MovementSpeed: +1%
+  Options:
+    Unbreakable: true
+    Trim:
+      material: redstone
+      pattern: sentry
+  Hide:
+  - HIDE_UNBREAKABLE
+  - HIDE_ARMOR_TRIM
+  - HIDE_DYE
+  - HIDE_ADDITIONAL_TOOLTIP
+DeadofNight:
+  Id: DIAMOND_CHESTPLATE
+  Display: '&1&lDead of Night'
+  Lore:
+  - '&1&oNight always follows the day.'
+  - ''
+  - '&9[Level 1]'
+  - '&9[Templar]'
+  - '&9[Chestplate]'
+  Enchantments:
+  - PROTECTION_ENVIRONMENTAL:1
+  - PROTECTION_PROJECTILE:1
+  - THORNS:1
+  Attributes:
+    Chest:
+      Armor: 1
+      ArmorToughness: 1
+      KnockbackResistance: 1
+      AttackSpeed: -10%
+      Health: 1
+  Options:
+    Unbreakable: true
+    Trim:
+      material: minecraft:quartz
+      pattern: minecraft:raiser
+  Hide:
+  - HIDE_UNBREAKABLE
+  - HIDE_ARMOR_TRIM
+  - HIDE_DYE
+  - HIDE_ADDITIONAL_TOOLTIP
+DimensionJumpers:
+  Id: NETHERITE_LEGGINGS
+  Display: '&5&lDimension Jumpers'
+  Lore:
+  - '&5&oHop across the reflection.'
+  - ''
+  - '&9Grants jump boost.'
+  - ''
+  - '&9[Level 1]'
+  - '&9[Brawler]'
+  - '&9[Leggings]'
+  Enchantments:
+  - PROTECTION_ENVIRONMENTAL:1
+  Attributes:
+    Legs:
+      Armor: 1
+      ArmorToughness: 1
+      MovementSpeed: +1%
+      AttackSpeed: +12%
+  Options:
+    Unbreakable: true
+    Trim:
+      material: minecraft:diamond
+      pattern: minecraft:wayfinder
+  Hide:
+  - HIDE_UNBREAKABLE
+  - HIDE_ARMOR_TRIM
+  - HIDE_DYE
+  - HIDE_ADDITIONAL_TOOLTIP
+DisciplesBoots:
+  Id: GOLDEN_BOOTS
+  Display: '&5&lDisciple<&sq>s Boots'
+  Lore:
+  - '&7Bulwark I'
+  - '&5&oSuffer the pain of discipline or'
+  - '&5&osuffer the pain or regret.'
+  - ''
+  - '&9[Level 1]'
+  - '&9[Templar]'
+  - '&9[Boots]'
+  Enchantments:
+  - PROTECTION_ENVIRONMENTAL:1
+  - PROTECTION_FALL:1
+  Attributes:
+    Feet:
+      Armor: 1
+      ArmorToughness: 1
+      Health: 1
+      Damage: 1
+      MovementSpeed: +1%
+  Options:
+    Unbreakable: true
+    Trim:
+      material: quartz
+      pattern: wild
+  Hide:
+  - HIDE_UNBREAKABLE
+  - HIDE_ARMOR_TRIM
+  - HIDE_DYE
+  - HIDE_ADDITIONAL_TOOLTIP
+EternalSuffering:
+  Id: BOW
+  Display: '&5&lEternal Suffering'
+  Model: 495
+  Lore:
+  - '&7Scattershot III'
+  - '&7Weakening III'
+  - '&7Withering III'
+  - '&5&oYour pain is delicious.'
+  - ''
+  - '&9[Level 1]'
+  - '&9[Pathfinder]'
+  - '&9[Bow]'
+  Enchantments:
+  - ARROW_DAMAGE:1
+  Attributes:
+    MainHand:
+      MovementSpeed: +1%
+    OffHand:
+      MovementSpeed: +1%
+  Options:
+    Unbreakable: true
+  Hide:
+  - HIDE_UNBREAKABLE
+  - HIDE_ARMOR_TRIM
+  - HIDE_DYE
+  - HIDE_ADDITIONAL_TOOLTIP
+Finality:
+  Id: CROSSBOW
+  Display: '&b&lFinality'
+  Lore:
+  - '&7Bulwark I'
+  - '&7Vitality VI'
+  - '&b&oThis is the last thing you<&sq>ll ever see.'
+  - ''
+  - '&9Grants regeneration II.'
+  - ''
+  - '&9[Level 1]'
+  - '&9[Brawler]'
+  - '&9[Crossbow]'
+  Model: 631
+  Enchantments:
+  - PIERCING:1
+  - MULTISHOT:1
+  - QUICK_CHARGE:1
+  Attributes:
+    MainHand:
+      Health: 1
+      KnockbackResistance: 1
+      MovementSpeed: +1%
+    OffHand:
+      Health: 1
+      KnockbackResistance: 1
+      MovementSpeed: +1%
+  Options:
+    Unbreakable: true
+  Hide:
+  - HIDE_UNBREAKABLE
+  - HIDE_ARMOR_TRIM
+  - HIDE_DYE
+  - HIDE_ADDITIONAL_TOOLTIP
+FlameofInsanity:
+  Id: GHAST_TEAR
+  Model: 443
+  Display: '&5&lFlame of Insanity'
+  Lore:
+  - '&5&oCan you feel it? The warmth of madness.'
+  - ''
+  - '&9Grants glowing.'
+  - ''
+  - '&9[Level 1]'
+  - '&9[Cutthroat]'
+  - '&9[Trinket]'
+  Attributes:
+    OffHand:
+      Luck: 1
+      Damage: 1
+      AttackSpeed: +15%
+      MovementSpeed: +1%
+      Health: -1
+      Armor: +1%
+  Options:
+    PreventStacking: true
+  Hide:
+  - HIDE_UNBREAKABLE
+  - HIDE_ARMOR_TRIM
+  - HIDE_DYE
+  - HIDE_ADDITIONAL_TOOLTIP
+FlickerofLife:
+  Id: SHIELD
+  Display: '&5&lFlicker of Life'
+  Lore:
+  - '&7Bulwark IV'
+  - '&7Shielding IV'
+  - '&5&oThe light is fading...'
+  - ''
+  - '&9[Level 1]'
+  - '&9[Templar]'
+  - '&9[Shield]'
+  Attributes:
+    OffHand:
+      Armor: 1
+      ArmorToughness: 1
+      Health: 1
+      KnockbackResistance: 1
+      AttackSpeed: -12%
+      Damage: -1
+  BannerLayers:
+  - CYAN BASE
+  - YELLOW RHOMBUS_MIDDLE
+  - WHITE HALF_HORIZONTAL_MIRROR
+  - CYAN STRIPE_LEFT
+  - CYAN STRIPE_RIGHT
+  - BLACK GRADIENT_UP
+  Options:
+    Unbreakable: true
+  Hide:
+  - HIDE_UNBREAKABLE
+  - HIDE_ARMOR_TRIM
+  - HIDE_DYE
+  - HIDE_ADDITIONAL_TOOLTIP
+NoviceMageStaff:
+  Id: NETHERITE_HOE
+  Display: '&1&lNovice Mage Staff'
+  Model: 424
+  Lore:
+  - '&1&oSmall but powerful.'
+  - ''
+  - '&9Transfers +40% attack speed and'
+  - '&9glowing for fifteen seconds.'
+  - ''
+  - '&9[Level 1]'
+  - '&9[Cutthroat]'
+  - '&9[Staff]'
+  Attributes:
+    MainHand:
+      AttackSpeed: -85%
+      Damage: -1%
+      Armor: 1
+    OffHand:
+      Armor: 1
+      AttackSpeed: +25%
+  Options:
+    Unbreakable: true
+  Hide:
+  - HIDE_UNBREAKABLE
+  - HIDE_ARMOR_TRIM
+  - HIDE_DYE
+  - HIDE_ADDITIONAL_TOOLTIP
+GuidingLight:
+  Id: BOW
+  Display: '&5&lGuiding Light'
+  Lore:
+  - '&5&oI am the beacon that shines through'
+  - '&5&othe darkness.'
+  - ''
+  - '&9Grants glowing, regeneration I, and'
+  - '&9resistance I.'
+  - '&9Transfers glowing, +20% damage'
+  - '&9resistance, and regeneration II for'
+  - '&9ten seconds.'
+  - ''
+  - '&9[Level 1]'
+  - '&9[Templar]'
+  - '&9[Bow]'
+  Model: 491
+  Attributes:
+    MainHand:
+      KnockbackResistance: 1
+    OffHand:
+      KnockbackResistance: 1
+  Options:
+    Unbreakable: true
+  Hide:
+  - HIDE_UNBREAKABLE
+  - HIDE_ARMOR_TRIM
+  - HIDE_DYE
+  - HIDE_ADDITIONAL_TOOLTIP

@@ -4,55 +4,86 @@ This repository contains a toolset used to run 1TruLovr's RPG minecraft server, 
 
 Here is the rundown of how the project is structured, how the data flows, and where the "magic" (aka questionable regex) happens.
 
-## The Architecture 
+## The Architecture
 
-The core problem this project solves is getting complex YAML configurations into a lightweight, static web interface (GitHub Pages) without running a backend server.
+The site is static (GitHub Pages, no backend). The web page reads the item YAML file directly in the browser, so there's no build step.
 
-**Data Flow:**
-`ExampleItems.yml` (Written by 1TruLovr) ➝ `yaml_to_csv.py` (Parse YAML file) ➝ `items_parsed.csv` (Organized CSV) ➝ `Web App` (Client-side javascript)
-
-1.  **User Input:** We maintain items in the standard MythicMobs YAML format. TODO: This formatting has changed from `ExampleItems.yml` to the current minecraft version, seen in `itemTemplates.yml`.  The parser needs to be updated to consider all possible item combinations and the new lore tags.
-2.  **Parse YAML:** We run `yaml_to_csv.py` to flatten that hierarchical YAML into a structured CSV.
-3.  **Frontend:** The web tools (`randomizer` and `item-creator`) fetch and parse that CSV client-side to do their thing.
-
-*Why CSV?* Because I don't know how to parse a YAML file in HTML. Obviously removing this python step, or making it run automatically in the browser, would be much more convenient.
+**Data flow:**
+`data/GrindPool.yml` (written by 1TruLovr) ➝ `common/items.js` (reads the items) ➝ `common/scaling.js` (scales an item to a level) ➝ `randomizer/` (the page)
 
 ## Project Structure
 
 ```text
 /
-├── ExampleItems.yml           # The raw MythicMobs configuration file.
-├── yaml_to_csv.py             # The build script. Parses YAML -> CSV.
-├── items_parsed_v2.csv        # The output data file used by the web apps.
-│
-├── randomizer/                # The Loot Gen Tool
+├── index.html                 # Landing page
+├── data/
+│   └── GrindPool.yml          # The item pool, in MythicMobs format. This is the "database".
+├── common/
+│   ├── items.js               # Loads the YAML and reads rarity / class / type / level for each item
+│   └── scaling.js             # The scaling chart and the rules for applying it
+├── randomizer/
 │   ├── index.html
-│   └── randomizer.js          # Logic for filtering & scaling stats.
-│
-└── item-creator/              # The Item Builder Tool
-    ├── index.html
-    └── item_creator.js        # Logic for generating YAML snippets.
+│   └── randomizer.js          # Filters, random pick, YAML output and tooltip preview
+├── grindpool_audit.ipynb      # Python notebook that checks the YAML for typos and inconsistencies
+├── issues.csv                 # Checklist of flagged items exported from the audit
+└── archive/                   # Old files no longer used by the site (see Archive below)
 ```
 
 ## Key Code Components
-1. The Parser (`yaml_to_csv.py`)
-This is the heavy lifter. It extracts metadata hidden in the item's "Lore" attribute.
 
-**Lore Parsing:** The script scans the Lore list for lines starting with &9 and brackets []. It uses rules to determine Class, Supertype (e.g., Sword), Subtype, and Modifiers. Check `parse_lore()` if you need to change how tags are detected.
+1. **Reading items (`common/items.js`)**
+Loads the YAML with js-yaml and, for each item, works out:
+   - **Rarity** from the first color code of the `Display` name (`&2` Uncommon, `&1` Rare, `&5` Epic, `&b` Unique, `&d` Exotic, `&6` Legendary).
+   - **Level, Class and Type** from the bracket tags at the end of the lore: `&9[Level 1]`, `&9[Undead]`, `&9[Heavy]`, plus the optional `&9[&dExotic &9Exclusive]`. Comma-separated tags (`Dreadnaught, Faithless`) count as each of those.
 
-**Stats Extraction:** It flattens nested YAML attributes (like Attributes.MainHand.Damage) into CSV columns (MainHand_Damage).
+   The item itself is kept exactly as written, and generated items are copies of it, so fields the tools don't know about (banner layers, consumables, sets, ability text) come through untouched.
 
-2. The Randomizer (`randomizer/randomizer.js`)
-Uses PapaParse to read `items_parsed_v2.csv` into memory on load. Then, builds sets for Rarity/Class/Type based on what it finds in the CSV. The `scaleItem(item, level)` function applies a flat multiplier (currently 10% per level) to stats.
+   If the YAML repeats a key inside an item (e.g. two `Options:` sections), the page still loads but shows a red warning with the line number. Only the last copy of the key is used.
 
-TODO: Update `scaleItem` once 1TruLovr provides actual scaling logic. May need to be more complex than a linear scale...
+2. **Scaling (`common/scaling.js`)**
+The scaling chart is the `SCALING_CHART` table at the top of the file. Each stat has one entry per level 0–7; `[min, max]` is rolled as a random whole number in that range.
+   - Only items whose lore says `[Level 1]` are scaled. Items fixed at another level are output unchanged.
+   - Only **placeholders** are replaced: attributes equal to `1` / `+1` / `-1`, and the Sharpness, Power and Protection enchantments at level 1 (old and new names). A `-1` keeps its sign.
+   - Everything else is a fixed value and is kept as written (e.g. `AttackSpeed: -35%`, `Luck: 3`, Smite, Fire Protection).
 
-3. The Item Creator (`item-creator/`)
-This is mostly a form-to-template engine. It loads items_parsed.csv just to populate the "Templates" dropdown, letting you clone an existing item to start. It exports valid YAML snippets that can be pasted back into the main server config.
+   | Chart column | Scales |
+   |---|---|
+   | Sharpness/Damage | `SHARPNESS` / `DAMAGE_ALL` enchantment |
+   | Extra Damage | `Damage` attribute |
+   | Power | `POWER` / `ARROW_DAMAGE` enchantment |
+   | Protection | `PROTECTION` / `PROTECTION_ENVIRONMENTAL` enchantment |
+   | Armor, Armor Toughness, Health | the attributes of the same name |
+   | Reach | `EntityInteractionRange` attribute |
+
+   To change what scales, edit `ENCHANT_COLUMN` and `ATTRIBUTE_COLUMN`.
+
+3. **The Randomizer (`randomizer/`)**
+Fills the Rarity / Class / Type dropdowns from whatever is in the YAML, picks a random matching item, scales it to the chosen level, and shows the YAML to paste into the server config plus an approximate in-game tooltip. The line under the preview lists exactly which values were scaled.
+
+## Updating the items
+
+1. Replace `data/GrindPool.yml` with the new file.
+2. Optionally run `grindpool_audit.ipynb` to spot typos (value counts per field, plus a checklist of flagged items).
+3. Open the randomizer and check the status line under the title for warnings.
 
 ## Development Notes
-The Python script uses PyYAML. The frontend uses PapaParse (via CDN).
 
-Since we are serverless, `items_parsed_v2.csv` acts as our database. If you add a new column in the Python script, make sure the JS knows to look for it!
+The page loads the YAML with `fetch`, which browsers block when opening the HTML file directly (`file://`). To test locally, serve the folder:
 
-The parser assumes specific color codes (e.g., &9 for lore tags). That has changed, e.g. for rarity, which I'm working on in `new_yaml_parser.py`, but it hasn't been tested.
+```bash
+python3 -m http.server 8000
+```
+
+then open http://localhost:8000/randomizer/.
+
+The frontend uses js-yaml (via CDN). The audit notebook uses pandas and PyYAML.
+
+The `?v=4` on the script tags in `randomizer/index.html` forces browsers to fetch new copies; bump it when you change the scripts.
+
+## Archive
+
+`archive/` holds the old setup and earlier working files, kept for reference:
+- `yaml_to_csv.py`, `new_yaml_parser.py` and their CSV outputs: the old YAML ➝ CSV ➝ web pipeline.
+- `item-creator/`: the form-based item builder (still reads the old CSV format).
+- `convert_yaml.py` and the `forellen*.yml` files: the one-off cleanup script and its inputs/outputs.
+- Older item files (`ExampleItems.yml`, `ellenItems.yml`, `itemTemplates.yml`), notes (`ellenIdeas.txt`) and notebooks (`tester.ipynb`, `ian_progress.ipynb`).

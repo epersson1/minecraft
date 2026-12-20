@@ -1,3 +1,33 @@
+HeartofDarkness:
+  Id: NETHERITE_CHESTPLATE
+  Display: '&5&lHeart of Darkness'
+  NBT: 
+    Trim: 
+      material: minecraft:diamond
+      pattern: minecraft:wayfinder
+  Lore:
+  
+  - '&5&oInsanity is today<&sq>s specialty.'
+  - ''
+  - '&9[] Empty Socket'
+  - ''
+  - '&9[Level 14]'
+  - '&9[Templar]'
+  - '&9[Armor, Chestplate]'
+  - '&3[Sculk]'
+  Enchantments:
+  - PROTECTION_ENVIRONMENTAL:63
+  - THORNS:3
+  Attributes:
+    Chest:
+      Armor: +90
+      ArmorToughness: +63
+      Damage: +60
+      Luck: +1
+      AttackSpeed: -5%
+      MovementSpeed: -5%
+  Options:
+    Unbreakable: true
 ShatteredFaith:
   Id: netherite_sword
   Display: '&1&lShattered Faith'

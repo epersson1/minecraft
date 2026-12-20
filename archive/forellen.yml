@@ -1,0 +1,359 @@
+CelliaGardenGuardian:
+  Id: NETHERITE_SWORD
+  Display: '&b&lCellia, Garden Guardian'
+  Lore:
+  - '&7Bulwark I'
+  - '&7Vitality V'
+  - '&b&oShe protected it with her life.'
+  - ''
+  - '&9Grants regeneration II.'
+  - ''
+  - '&9[] Empty Socket'
+  - ''
+  - '&9[Level 19]'
+  - '&9[Pathfinder]'
+  - '&9[Melee, Light]'
+  Model: 550
+  Enchantments:
+  - DAMAGE_ALL:255
+  - DAMAGE_ARTHROPODS:5
+  Attributes:
+    MainHand:
+      Damage: +460
+      AttackSpeed: -8%
+      Health: +32
+      MovementSpeed: +16%
+      ArmorToughness: +200
+  Options:
+    Unbreakable: true
+BladeoftheDamned:
+  Id: netherite_sword
+  Display: '&5&lBlade of the Damned'
+  Lore:
+  - '&5&oIt is too late for you.'
+  - ''
+  - '&9Enemies hit are weakened for'
+  - '&9five seconds.'
+  - ''
+  - '&9[Level 11]'
+  - '&9[Brawler]'
+  - '&9[Melee, Medium]'
+  Model: 178
+  Enchantments:
+  - DAMAGE_ALL:103
+  - DAMAGE_ARTHROPODS:3
+  - DAMAGE_UNDEAD:3
+  - SWEEPING_EDGE:1
+  Attributes:
+    MainHand:
+      Damage: +103
+      Health: -8
+      KnockbackResistance: +1.2
+      MovementSpeed: +10%
+      AttackSpeed: -42%
+  Options:
+    Unbreakable: true
+BlazingFurnace:
+  Id: Netherite_Sword
+  Display: '&5&lBlazing Furnace'
+  Lore:
+  - '&5&oAs hot as a great furnace.'
+  - ''
+  - '&9[Level 14]'
+  - '&9[Brawler]'
+  - '&9[Melee, Heavy]'
+  Model: 541
+  Enchantments:
+  - DAMAGE_ALL:170
+  - FIRE_ASPECT:5
+  - SWEEPING_EDGE:2
+  Attributes:
+    MainHand:
+      Damage: +170
+      MovementSpeed: +10%
+      Health: +12
+      AttackSpeed: -85%
+      ArmorToughness: +55
+  Options:
+    Unbreakable: true
+ChampionHelm:
+  Id: player_head
+  Display: '&1&lChampion Helm'
+  Lore:
+  - '&7Vitality II'
+  - '&1&oBow before me.'
+  - ''
+  - '&9[Level 2]'
+  - '&9[Brawler]'
+  - '&9[Armor, Helmet]'
+  Enchantments:
+  - PROTECTION_ENVIRONMENTAL:3
+  Attributes:
+    Head:
+      ArmorToughness: +3
+      Armor: +5
+      AttackSpeed: +10%
+  Options:
+    Unbreakable: true
+    SkinTexture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZjZhZjVkZmJlODJkMzMxYmE4ZjUwZDQ5YWQxNTVjNjM3YzI1MGQyZGViZGIwOTVkM2U2OGEwZGIxNzUxODkzZiJ9fX0=
+CrownoftheBurningRealm:
+  Id: netherite_helmet
+  NBT:
+    Trim:
+      material: redstone
+      pattern: sentry
+  Display: '&b&lCrown of the Burning Realm'
+  Lore:
+  - '&7Bulwark I'
+  - '&7Combustion V'
+  - '&b&oThe last place you could call home.'
+  - ''
+  - '&9Grants fire resistance.'
+  - ''
+  - '&9[Level 12]'
+  - '&9[Brawler]'
+  - '&9[Armor, Helmet]'
+  Enchantments:
+  - PROTECTION_ENVIRONMENTAL:45
+  Attributes:
+    Head:
+      Armor: +68
+      ArmorToughness: +45
+      Damage: +45
+      Health: +8
+      KnockbackResistance: +1.2
+      MovementSpeed: +20%
+  Options:
+    Unbreakable: true
+DeadofNight:
+  Id: diamond_chestplate
+  Display: '&1&lDead of Night'
+  NBT: 
+    Trim: 
+      material: minecraft:quartz
+      pattern: minecraft:raiser
+  Lore:
+  - '&1&oNight always follows the day.'
+  - ''
+  - '&9[Level 11]'
+  - '&9[Templar]'
+  - '&9[Armor, Chestplate]'
+  Enchantments:
+  - PROTECTION_ENVIRONMENTAL:36
+  - PROTECTION_PROJECTILE:36
+  - THORNS:1
+  Attributes:
+    Chest:
+      Armor: +56
+      ArmorToughness: +36
+      KnockbackResistance: +0.8
+      AttackSpeed: -10%
+      Health: +6
+  Options:
+    Unbreakable: true
+DimensionJumpers:
+  Id: netherite_leggings
+  Display: '&5&lDimension Jumpers'
+  NBT: 
+    Trim: 
+      material: minecraft:diamond
+      pattern: minecraft:wayfinder
+  Lore:
+  - '&5&oHop across the reflection.'
+  - ''
+  - '&9Grants jump boost.'
+  - ''
+  - '&9[] Empty Socket'
+  - ''
+  - '&9[Level 13]'
+  - '&9[Brawler]'
+  - '&9[Armor, Leggings]'
+  - '&3[Sculk]'
+  Enchantments:
+  - PROTECTION_ENVIRONMENTAL:51
+  Attributes:
+    Legs:
+      Armor: +75
+      ArmorToughness: +51
+      MovementSpeed: +20%
+      AttackSpeed: +12%
+  Options:
+    Unbreakable: true
+DisciplesBoots:
+  Id: GOLDEN_BOOTS
+  Display: '&5&lDisciple<&sq>s Boots'
+  NBT:
+    Trim:
+      material: quartz
+      pattern: wild
+  Lore:
+  - '&7Bulwark I'
+  - '&5&oSuffer the pain of discipline or'
+  - '&5&osuffer the pain or regret.'
+  - ''
+  - '&9[Level 9]'
+  - '&9[Templar]'
+  - '&9[Armor, Boots]'
+  Enchantments:
+  - PROTECTION_ENVIRONMENTAL:27
+  - PROTECTION_FALL:10
+  Attributes:
+    Feet:
+      Armor: +44
+      ArmorToughness: +27
+      Health: +6
+      Damage: +16
+      MovementSpeed: +16%
+  Options:
+    Unbreakable: true
+EternalSuffering:
+  Id: bow
+  Display: '&5&lEternal Suffering'
+  Model: 495
+  Lore:
+  - '&7Scattershot III'
+  - '&7Weakening III'
+  - '&7Withering III'
+  - '&5&oYour pain is delicious.'
+  - ''
+  - '&9[Level 10]'
+  - '&9[Pathfinder]'
+  - '&9[Ranged, Bow]'
+  - '&3[Sculk]'
+  Enchantments:
+  - ARROW_DAMAGE:65
+  Attributes:
+    MainHand:
+      MovementSpeed: +19%
+    OffHand:
+      MovementSpeed: +19%
+  Options:
+    Unbreakable: true
+Finality:
+  Id: crossbow
+  Display: '&b&lFinality'
+  Lore:
+  - '&7Bulwark I'
+  - '&7Vitality VI'
+  - '&b&oThis is the last thing you<&sq>ll ever see.'
+  - ''
+  - '&9Grants regeneration II.'
+  - ''
+  - '&9[Level 18]'
+  - '&9[Brawler]'
+  - '&9[Ranged, Crossbow]'
+  - '&3[Sculk]'
+  Model: 631
+  Enchantments:
+  - PIERCING:127
+  - MULTISHOT:1
+  - QUICK_CHARGE:3
+  Attributes:
+    MainHand:
+      Health: +16
+      KnockbackResistance: +1.1
+      MovementSpeed: +16%
+    OffHand:
+      Health: +16
+      KnockbackResistance: +1.1
+      MovementSpeed: +16%
+  Options:
+    Unbreakable: true
+FlameofInsanity:
+  Id: gold_ingot
+  Model: 443
+  Display: '&5&lFlame of Insanity'
+  Lore:
+  - '&5&oCan you feel it? The warmth of madness.'
+  - ''
+  - '&9Grants glowing.'
+  - ''
+  - '&9[Level 17]'
+  - '&9[Cutthroat]'
+  - '&9[Offhand, Trinket]'
+  - '&3[Sculk]'
+  Attributes:
+    OffHand:
+      Luck: +4
+      Damage: +95
+      AttackSpeed: +15%
+      MovementSpeed: +15%
+      Health: -8
+      Armor: +21%
+FlickerofLife:
+  Id: SHIELD
+  Display: '&5&lFlicker of Life'
+  Lore:
+  - '&7Bulwark IV'
+  - '&7Shielding IV'
+  - '&5&oThe light is fading...'
+  - ''
+  - '&9[Level 14]'
+  - '&9[Templar]'
+  - '&9[Offhand, Shield]'
+  Attributes:
+    OffHand:
+      Armor: +87
+      ArmorToughness: +60
+      Health: +10
+      KnockbackResistance: +1.7
+      AttackSpeed: -12%
+      Damage: -40
+  BannerLayers:
+  - CYAN BASE
+  - YELLOW RHOMBUS_MIDDLE
+  - WHITE HALF_HORIZONTAL_MIRROR
+  - CYAN STRIPE_LEFT
+  - CYAN STRIPE_RIGHT
+  - BLACK GRADIENT_UP
+  Options:
+    Unbreakable: true
+NoviceMageStaff:
+  Id: NETHERITE_HOE
+  Display: '&1&lNovice Mage Staff'
+  Model: 424
+  Lore:
+  - '&1&oSmall but powerful.'
+  - ''
+  - '&9Transfers +40% attack speed and'
+  - '&9glowing for fifteen seconds.'
+  - ''
+  - '&9[Level 11]'
+  - '&9[Cutthroat]'
+  - '&9[Melee, Support]'
+  Attributes:
+    MainHand:
+      AttackSpeed: -85%
+      Damage: -99%
+      Armor: +36
+    OffHand:
+      Armor: +36
+      AttackSpeed: +25%
+  Options:
+    Unbreakable: true
+GuidingLight:
+  Id: Bow
+  Display: '&5&lGuiding Light'
+  Lore:
+  - '&5&oI am the beacon that shines through'
+  - '&5&othe darkness.'
+  - ''
+  - '&9Grants glowing, regeneration I, and'
+  - '&9resistance I.'
+  - '&9Transfers glowing, +20% damage'
+  - '&9resistance, and regeneration II for'
+  - '&9ten seconds.'
+  - ''
+  - '&9[] Empty Socket'
+  - ''
+  - '&9[Level 13]'
+  - '&9[Templar]'
+  - '&9[Ranged, Support]'
+  Model: 491
+  Attributes:
+    MainHand:
+      KnockbackResistance: +1.5
+    OffHand:
+      KnockbackResistance: +1.5
+  Options:
+    Unbreakable: true

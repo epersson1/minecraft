@@ -1,14 +1,19 @@
+// randomizer.js: the Randomizer page. Loads the items, fills the filter dropdowns, and when
+// "Generate Item" is clicked picks a random matching item, scales it, and shows the YAML and
+// an in-game style preview.
+//
+// Uses RPGItems (common/items.js) and RPGScaling (common/scaling.js).
+
+// Run everything below once the page's HTML has finished loading.
 document.addEventListener('DOMContentLoaded', () => {
-    const CSV_PATH = '../ellen_items.csv'; 
-    
-    let allItems = [];
-    const raritySet = new Set();
-    const classSet = new Set();
-    const typeSet = new Set();
+    const DATA_PATH = '../data/GrindPool.yml';
+    // The order rarities appear in the dropdown (only the ones present in the file are shown).
+    const RARITY_ORDER = ['Uncommon', 'Rare', 'Epic', 'Unique', 'Exotic', 'Legendary', 'Unknown'];
 
-    const SLOTS = ["MainHand", "OffHand", "Head", "Chest", "Legs", "Feet"];
-    const STATS = ["Armor", "ArmorToughness", "KnockbackResistance", "Health", "AttackSpeed", "MovementSpeed", "Damage", "Luck"];
+    let allItems = [];  // filled in once the YAML has loaded
 
+    // Old Bukkit enchantment names -> in-game names. Modern names (FIRE_PROTECTION, ...) are
+    // turned into words automatically by enchantmentName().
     const ENCHANTMENT_MAP = {
         "PROTECTION_ENVIRONMENTAL": "Protection",
         "PROTECTION_FIRE": "Fire Protection",
@@ -17,17 +22,11 @@ document.addEventListener('DOMContentLoaded', () => {
         "PROTECTION_PROJECTILE": "Projectile Protection",
         "OXYGEN": "Respiration",
         "WATER_WORKER": "Aqua Affinity",
-        "THORNS": "Thorns",
-        "DEPTH_STRIDER": "Depth Strider",
-        "FROST_WALKER": "Frost Walker",
         "DAMAGE_ALL": "Sharpness",
         "DAMAGE_UNDEAD": "Smite",
         "DAMAGE_ARTHROPODS": "Bane of Arthropods",
-        "KNOCKBACK": "Knockback",
-        "FIRE_ASPECT": "Fire Aspect",
         "LOOT_BONUS_MOBS": "Looting",
         "DIG_SPEED": "Efficiency",
-        "SILK_TOUCH": "Silk Touch",
         "DURABILITY": "Unbreaking",
         "LOOT_BONUS_BLOCKS": "Fortune",
         "ARROW_DAMAGE": "Power",
@@ -35,247 +34,136 @@ document.addEventListener('DOMContentLoaded', () => {
         "ARROW_FIRE": "Flame",
         "ARROW_INFINITE": "Infinity",
         "LUCK": "Luck of the Sea",
-        "LURE": "Lure",
-        "MENDING": "Mending"
+        "BINDING_CURSE": "Curse of Binding",
+        "VANISHING_CURSE": "Curse of Vanishing",
     };
 
-    // --- Filter Elements ---
+    // The heading Minecraft shows above an item's attributes, per slot.
+    const SLOT_LABELS = {
+        MainHand: 'When in Main Hand:', OffHand: 'When in Off Hand:', Head: 'When on Head:',
+        Chest: 'When on Body:', Legs: 'When on Legs:', Feet: 'When on Feet:', All: 'When equipped:',
+    };
+
+    // --- Page elements (looked up by their id="..." in index.html) ---
     const rarityFilter = document.getElementById('rarityFilter');
     const classFilter = document.getElementById('classFilter');
     const typeFilter = document.getElementById('typeFilter');
     const levelInput = document.getElementById('itemLevel');
     const generateBtn = document.getElementById('generateBtn');
-
-    // --- Output Elements ---
+    const loadStatus = document.getElementById('loadStatus');
     const outputSection = document.getElementById('outputSection');
     const outputCommand = document.getElementById('outputCommand');
     const copyBtn = document.getElementById('copyBtn');
     const previewPane = document.getElementById('previewPane');
+    const scaleInfo = document.getElementById('scaleInfo');
 
-    // --- Load Data and Create Filters ---
-    fetch(CSV_PATH)
-      .then(response => response.text())
-      .then(csvText => {
-        const results = Papa.parse(csvText, { header: true, skipEmptyLines: true });
-        
-        allItems = results.data.filter(r => r.ItemName);
-        
-        allItems.forEach(item => {
-          if (item.Rarity) raritySet.add(item.Rarity);
-          if (item.Class) classSet.add(item.Class);
-          if (item.Type) typeSet.add(item.Type); // Collect Types
-        });
-        
-        populateSelect(rarityFilter, raritySet);
-        populateSelect(classFilter, classSet);
-        populateSelect(typeFilter, typeSet);
+    levelInput.max = RPGScaling.MAX_LEVEL;
+
+    // --- Load data and fill the filters ---
+    // loadItems runs in the background; `.then(...)` runs when it's done, `.catch(...)` if it fails.
+    RPGItems.loadItems(DATA_PATH)
+      .then(({ items, warning }) => {
+        allItems = items;
+        const rarities = new Set(items.map(i => i.rarity));  // a Set keeps one copy of each value
+        populateSelect(rarityFilter, RARITY_ORDER.filter(r => rarities.has(r)));
+        // flatMap joins every item's list of classes into one list; the Set removes repeats.
+        populateSelect(classFilter, [...new Set(items.flatMap(i => i.classes))].sort());
+        populateSelect(typeFilter, [...new Set(items.flatMap(i => i.types))].sort());
+
+        loadStatus.textContent = `${items.length} items loaded from ${DATA_PATH.split('/').pop()}.`;
+        if (warning) {
+          loadStatus.classList.add('text-danger');  // show the status in red
+          loadStatus.textContent += ` Warning: ${warning}. Where a key is repeated, only the last copy was used.`;
+        }
       })
-      .catch(err => alert('Error loading item templates: '.concat(err.message)));
+      .catch(err => {
+        loadStatus.classList.add('text-danger');
+        loadStatus.textContent = `Error loading items: ${err.message}`;
+      });
 
-    /** Helper to fill a <select> element */
-    function populateSelect(selectElement, itemSet) {
-      const sortedItems = [...itemSet].sort();
-      sortedItems.forEach(item => {
+    // Adds one <option> to a dropdown for each value.
+    function populateSelect(selectElement, values) {
+      values.forEach(value => {
         const opt = document.createElement('option');
-        opt.value = item;
-        opt.text = item;
+        opt.value = value;
+        opt.text = value;
         selectElement.add(opt);
       });
     }
 
-    // Event Listeners (aka button pressing)
+    // --- Generate ---
     generateBtn.addEventListener('click', () => {
-      const level = parseInt(levelInput.value) || 1;
-      const selectedRarity = rarityFilter.value;
-      const selectedClass = classFilter.value;
-      const selectedType = typeFilter.value;
+      const level = Number(levelInput.value);
+      if (!Number.isInteger(level) || level < 0 || level > RPGScaling.MAX_LEVEL) {
+        alert(`Item level must be a whole number from 0 to ${RPGScaling.MAX_LEVEL}.`);
+        return;
+      }
+      const rarity = rarityFilter.value;
+      const cls = classFilter.value;
+      const type = typeFilter.value;
 
-      const filteredItems = allItems.filter(item => {
-        const rarityMatch = (selectedRarity === 'Any' || item.Rarity === selectedRarity);
-        const classMatch = (selectedClass === 'Any' || item.Class === selectedClass);
-        const typeMatch = (selectedType === 'Any' || item.Type === selectedType);
-        return rarityMatch && classMatch && typeMatch;
-      });
+      // Keep the items that match all three filters. An item with two classes
+      // (e.g. 'Dreadnaught, Faithless') matches either one.
+      const matches = allItems.filter(item =>
+        (rarity === 'Any' || item.rarity === rarity) &&
+        (cls === 'Any' || item.classes.includes(cls)) &&
+        (type === 'Any' || item.types.includes(type)));
 
-      if (filteredItems.length === 0) {
+      if (matches.length === 0) {
         alert('No items match your criteria. Please try a different combination.');
         return;
       }
 
-      const baseItem = filteredItems[Math.floor(Math.random() * filteredItems.length)];
-      const scaledItem = scaleItem(baseItem, level);
+      // Pick one at random and scale it.
+      const item = matches[Math.floor(Math.random() * matches.length)];
+      const result = RPGScaling.scaleItem(item, level);
 
-      const outputYaml = generateItemYaml(scaledItem, level);
-      outputCommand.value = outputYaml;
-      
-      generateItemPreview(scaledItem, level);
-      
-      outputSection.style.display = 'flex';
+      outputCommand.value = generateItemYaml(item, result, level);
+      generateItemPreview(result.raw);
+      showScaleInfo(result, matches.length);
+      outputSection.style.display = 'flex';  // un-hide the output area
     });
-    
-    copyBtn.onclick = () => {
-        try {
-            outputCommand.select();
-            document.execCommand('copy');
-            alert('YAML copied to clipboard!');
-        } catch (err) {
-            alert('Failed to copy. Please copy manually.');
-        }
+
+    // Copy the YAML to the clipboard. The newer clipboard API can be blocked by some
+    // browsers, so fall back to the older select-and-copy method if it fails.
+    copyBtn.onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(outputCommand.value);
+      } catch (err) {
+        outputCommand.select();
+        document.execCommand('copy');
+      }
+      copyBtn.textContent = 'Copied!';
+      setTimeout(() => { copyBtn.textContent = 'Copy YAML'; }, 1500);  // change the label back after 1.5 s
     };
 
-
-    // Item Scaling (TODO)
-    function scaleItem(baseItem, level) {
-      if (level === 1) return baseItem;
-      const scaledItem = { ...baseItem };
-      const scaleRate = 0.10; 
-      const levelMultiplier = (level - 1) * scaleRate;
-
-      for (const key in scaledItem) {
-        if (key.includes('_') && !key.startsWith('Option_')) {
-          const baseValue = parseFloat(scaledItem[key]);
-          if (!isNaN(baseValue) && baseValue !== 0) {
-            const scaledValue = baseValue + (baseValue * levelMultiplier);
-            scaledItem[key] = Math.round(scaledValue * 100) / 100;
-          }
-        }
-      }
-
-      if (scaledItem.Enchantments) {
-        const baseEnchants = scaledItem.Enchantments.split('\n');
-        const scaledEnchants = baseEnchants.map(ench => {
-          const parts = ench.split(':');
-          if (parts.length === 2) {
-            const name = parts[0];
-            const baseLevel = parseInt(parts[1]);
-            if (!isNaN(baseLevel)) {
-              const scaledLevel = baseLevel + (baseLevel * levelMultiplier);
-              return `${name}:${Math.max(1, Math.round(scaledLevel))}`;
-            }
-          }
-          return ench;
-        });
-        scaledItem.Enchantments = scaledEnchants.join('\n');
-      }
-      return scaledItem;
-    }
-
-    // Create YAML object
-    function convertCsvRowToYamlObject(item, level) {
-        const nestedItem = {};
-        if (item.Id) nestedItem.Id = item.Id;
-        if (item.Display) nestedItem.Display = item.Display;
-        if (item.Model) nestedItem.Model = parseInt(item.Model) || item.Model;
-
-        // --- Reconstruct Lore ---
-        const loreList = [];
-        
-        // Potion Effects
-        if (item.PotionEffects) {
-            item.PotionEffects.split('\n').forEach(eff => loreList.push(`&7${eff}`));
-        }
-        
-        // Flavor Text
-        if (item.FlavorText) {
-            item.FlavorText.split('\n').forEach(flav => loreList.push(`&b&o${flav}`));
-        }        
-
-        loreList.push(''); // Empty Row
-        
-        // Ability
-        if (item.Ability) loreList.push(`&9[${item.Ability}]`);
-        
-        loreList.push(''); // Empty Row
-        
-        // Level, Class, Type
-        loreList.push(`&9[Level ${level}]`); // Use dynamic level
-        if (item.Class) loreList.push(`&9[${item.Class}]`);
-        if (item.Type) loreList.push(`&9[${item.Type}]`);
-
-        nestedItem.Lore = loreList;
-
-        // --- Enchantments ---
-        if (item.Enchantments) nestedItem.Enchantments = item.Enchantments.split('\n').filter(Boolean);
-
-        // --- Options & Trims ---
-        const options = {};
-        if (item.Option_Unbreakable === 'True' || item.Option_Unbreakable === true) options.Unbreakable = true;
-        if (item.Option_SkinTexture) options.SkinTexture = item.Option_SkinTexture;
-        
-        // Trims
-        if (item.Trim_Material || item.Trim_Pattern) {
-            options.Trim = {
-                Material: item.Trim_Material,
-                Pattern: item.Trim_Pattern
-            };
-        }
-        if (Object.keys(options).length > 0) nestedItem.Options = options;
-
-        // --- Banner Layers ---
-        if (item.BannerLayers) {
-            nestedItem.BannerLayers = item.BannerLayers.split('\n').filter(Boolean);
-        }
-
-        // --- Attributes (Slots) ---
-        const attributes = {};
-        for (const slot of SLOTS) {
-            const slotData = {};
-            let hasData = false;
-            for (const stat of STATS) {
-                const key = `${slot}_${stat}`;
-                const value = item[key];
-                if (value && value !== 'NaN') {
-                    const floatVal = parseFloat(value);
-                    slotData[stat] = (!isNaN(floatVal) && String(floatVal) === String(value).trim()) ? floatVal : value;
-                    hasData = true;
-                }
-            }
-            if (hasData) attributes[slot] = slotData;
-        }
-        if (Object.keys(attributes).length > 0) nestedItem.Attributes = attributes;
-
-        // --- Custom Stats (Mythic Mobs) ---
-        const customStats = [];
-        for (const key in item) {
-            if (key.startsWith('Stat_') && item[key] && item[key] !== 'NaN') {
-                const statName = key.replace('Stat_', '');
-                customStats.push(`${statName} ${item[key]}`);
-            }
-        }
-        if (customStats.length > 0) nestedItem.Stats = customStats;
-        
-        // --- Hide Flags ---
-        if (item.Hide) {
-             nestedItem.Hide = item.Hide.split('|');
-        }
-
-        return nestedItem;
-    }
-
-    function generateItemYaml(item, level) {
-      const nestedObject = convertCsvRowToYamlObject(item, level);
-      const finalObject = { [item.ItemName]: nestedObject };
-      const header = `# ${item.Display || item.ItemName} (Level ${level})\n# Generated by Item Randomizer\n\n`;
-
+    // Writes the item out as YAML text, with a comment header.
+    function generateItemYaml(item, result, level) {
+      const levelNote = result.scaled ? `Level ${level}` : `unchanged, Level ${item.level ?? '?'}`;
+      const header = `# ${item.display} (${levelNote})\n# Generated by Item Randomizer\n\n`;
       try {
-        const yamlString = jsyaml.dump(finalObject, {
-            lineWidth: -1, 
-            quotingType: "'" 
-        });
-        return header + yamlString;
+        // lineWidth -1: never wrap long lines; quotingType "'": use single quotes like the source file.
+        return header + jsyaml.dump({ [item.key]: result.raw }, { lineWidth: -1, quotingType: "'", noRefs: true });
       } catch (e) {
-        console.error("Error dumping YAML:", e);
-        return "Error generating YAML. Check console.";
+        console.error('Error dumping YAML:', e);
+        return 'Error generating YAML. Check console.';
       }
     }
 
-    // Preview Generation
+    // The small line under the preview: how many items matched, and what was scaled.
+    function showScaleInfo(result, poolSize) {
+      const lines = [`Picked from ${poolSize} matching item${poolSize === 1 ? '' : 's'}.`];
+      if (result.note) lines.push(result.note);
+      else if (result.changes.length === 0) lines.push('This item has no values that scale.');
+      else lines.push('Scaled: ' + result.changes.map(c => `${c.what} ${c.from} → ${c.to}`).join(', '));
+      scaleInfo.textContent = lines.join(' ');
+    }
 
-    /**
-     * Helper function to convert numbers to Roman Numerals
-     */
+    // --- Preview ---
+
+    // 4 -> 'IV'. Works by repeatedly taking the largest Roman value that still fits.
     function toRomanNumeral(num) {
-        if (isNaN(num) || num <= 0) return num; // Fallback
+        if (isNaN(num) || num <= 0) return num;
         const lookup = {M:1000, CM:900, D:500, CD:400, C:100, XC:90, L:50, XL:40, X:10, IX:9, V:5, IV:4, I:1};
         let roman = '';
         for (let i in lookup) {
@@ -287,131 +175,100 @@ document.addEventListener('DOMContentLoaded', () => {
         return roman;
     }
 
-    /**
-     * Helper to format enchantment levels based on the new rule
-     */
+    // Levels 1-10 use Roman numerals; above that the game shows the untranslated key
+    // (e.g. 'Protection enchantment.level.105').
     function formatEnchantmentDisplay(name, level) {
-        if (level >= 1 && level <= 10) {
-            // Use Roman numerals for levels 1-10
-            return `${name} ${toRomanNumeral(level)}`;
-        } else if (level > 10) {
-            // Use new format for levels 11+
-            return `${name} enchantment.level.${level}`;
-        } else {
-            // Fallback for 0 or weird values
-            return `${name} ${level}`;
-        }
+        if (level == null) return name;
+        if (level >= 1 && level <= 10) return `${name} ${toRomanNumeral(level)}`;
+        if (level > 10) return `${name} enchantment.level.${level}`;
+        return `${name} ${level}`;
     }
 
-    /**
-     * Helper function to parse a line of MC-formatted text to HTML
-     */
+    // 'DAMAGE_ALL' -> 'Sharpness' (from the map above); 'FIRE_PROTECTION' -> 'Fire Protection'.
+    function enchantmentName(id) {
+        const upper = id.toUpperCase();
+        if (ENCHANTMENT_MAP[upper]) return ENCHANTMENT_MAP[upper];
+        // Split on '_' and capitalise each word.
+        return upper.toLowerCase().split('_').map(w => w[0].toUpperCase() + w.slice(1)).join(' ');
+    }
+
+    // Makes text safe to put inside HTML (so '<' in a name can't be read as an HTML tag).
+    function escapeHtml(s) {
+        return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    // Turns one line of Minecraft-formatted text into HTML. Codes can change partway through
+    // a line, e.g. '&bAll-Consuming Rage &9gains one level', so each stretch of text gets its
+    // own colors. As in the game, a color code resets bold/italic, and &r resets everything.
+    // The colors themselves are the .mc-* styles in index.html.
     function formatLine(line) {
-        if (!line) return '<br>'; // Preserve empty lines
-        
-        let classes = [];
-        const codes = line.match(/&([0-9a-fklmnor])/g); // Find all codes
-        if (codes) {
-            codes.forEach(code => {
-                classes.push('mc-' + code[1]); // e.g., 'mc-b', 'mc-l'
-            });
+        if (!line) return '<div>&nbsp;</div>';  // blank lore line
+        // Split into codes and text: '&b&lHi &9there' -> ['', '&b', '', '&l', 'Hi ', '&9', 'there']
+        const parts = String(line).replace(/<&sq>/g, "'").split(/(&[0-9a-fk-or])/i);
+        let color = null;   // current color code, e.g. 'b'
+        let formats = [];   // current formatting codes, e.g. ['l', 'o'] = bold italic
+        let html = '';
+        for (const part of parts) {
+            const code = part.match(/^&([0-9a-fk-or])$/i);
+            if (code) {
+                const c = code[1].toLowerCase();
+                if (/[0-9a-f]/.test(c)) { color = c; formats = []; }      // a color
+                else if (c === 'r') { color = null; formats = []; }       // reset
+                else if (!formats.includes(c)) formats.push(c);           // bold, italic, ...
+            } else if (part) {
+                const classes = [color && `mc-${color}`, ...formats.map(f => `mc-${f}`)].filter(Boolean);
+                html += `<span class="${classes.join(' ')}">${escapeHtml(part)}</span>`;
+            }
         }
-        // Strip codes from the text for display
-        const text = line.replace(/&[0-9a-fklmnor]/g, '');
-        return `<div class="${classes.join(' ')}">${text || '&nbsp;'}</div>`; // Use &nbsp; for empty-but-styled lines
+        return `<div>${html || '&nbsp;'}</div>`;
     }
 
-    /**
-     * Generates the HTML for the preview pane
-     */
-    /**
-     * Generates the HTML for the preview pane
-     */
-    function generateItemPreview(item, level) {
-        previewPane.innerHTML = ''; 
+    // 'ArmorToughness' -> 'Armor Toughness' (a space before each capital letter).
+    function attributeName(attr) {
+        return attr.replace(/([A-Z])/g, ' $1').trim();
+    }
 
-        // --- Calculate Stats---
-        let hasStats = false;
-        const statGroups = new Map(); // Key: Slot, Value: Array of {stat, value}
+    // One attribute line: 72 -> '&9+72 Armor', '-35%' -> '&c-35% Attack Speed'
+    // (blue for bonuses, red for penalties, like the game).
+    function formatAttribute(attr, value) {
+        let text = String(value).trim();
+        if (!/^[+-]/.test(text)) text = '+' + text;  // add a '+' if there's no sign
+        const color = text.startsWith('-') ? '&c' : '&9';
+        return `${color}${text} ${attributeName(attr)}`;
+    }
 
-        SLOTS.forEach(slot => {
-            STATS.forEach(stat => {
-                const key = `${slot}_${stat}`;
-                const value = item[key];
-                
-                if (value && value !== 'NaN') {
-                    if (!statGroups.has(slot)) {
-                        statGroups.set(slot, []);
-                    }
-                    statGroups.get(slot).push({ stat, value });
-                    hasStats = true;
-                }
-            });
-        });
+    // Builds the tooltip preview: name, enchantments, lore, stats, then attributes per slot.
+    function generateItemPreview(raw) {
+        const lines = [formatLine(raw.Display)];
 
-        // --- Render Title & Lore ---
-        // Title
-        previewPane.innerHTML += formatLine(item.Display);
-        
-        // Potion Effects
-        if (item.PotionEffects) {
-             item.PotionEffects.split('\n').forEach(eff => {
-                 previewPane.innerHTML += formatLine(`&7${eff}`);
-             });
+        for (const str of raw.Enchantments || []) {
+            const e = RPGItems.parseEnchant(str);
+            lines.push(formatLine(`&7${formatEnchantmentDisplay(enchantmentName(e.name), e.level)}`));
         }
-        
-        // Flavor Text 
-        if (item.FlavorText) {
-             item.FlavorText.split('\n').forEach(flav => {
-                 previewPane.innerHTML += formatLine(`&b&o${flav}`);
-             });
-        }
-        
-        previewPane.innerHTML += formatLine(''); // Spacer
 
-        // Ability
-        if (item.Ability) previewPane.innerHTML += formatLine(`&9[${item.Ability}]`);
+        (raw.Lore || []).forEach(l => lines.push(formatLine(l)));
 
-        previewPane.innerHTML += formatLine(''); // Spacer
-
-        // Tags
-        previewPane.innerHTML += formatLine(`&9[Level ${level}]`);
-        if (item.Class) previewPane.innerHTML += formatLine(`&9[${item.Class}]`);
-        if (item.Type) previewPane.innerHTML += formatLine(`&9[${item.Type}]`);
-
-        previewPane.innerHTML += '<div class="mc-separator"></div>';
-
-        // --- Render Custom Stats ---
-        for (const key in item) {
-            if (key.startsWith('Stat_') && item[key] && item[key] !== 'NaN') {
-                const statName = key.replace('Stat_', '').replace(/_/g, ' '); // Clean up name
-                previewPane.innerHTML += formatLine(`&7${statName}: &f${item[key]}`);
+        const stats = raw.Stats || [];
+        if (stats.length) {
+            lines.push('<div class="mc-separator"></div>');
+            for (const s of stats) {
+                // 'CRITICAL_STRIKE_CHANCE 0.1 ADDITIVE' -> 'Critical Strike Chance: 0.1'
+                const [name, value] = String(s).split(/\s+/);
+                const label = name.toLowerCase().split('_').map(w => w[0].toUpperCase() + w.slice(1)).join(' ');
+                lines.push(formatLine(`&7${label}: &f${value ?? ''}`));
             }
         }
 
-        // --- Render Normal Stats ---
-        if (hasStats) {
-            previewPane.innerHTML += '<div class="mc-separator"></div>';
-            
-            for (const [slot, stats] of statGroups.entries()) {
-              if (slot === 'MainHand' || slot === 'OffHand') {
-                  previewPane.innerHTML += formatLine(`&7When in ${slot}:`);
-              } else {
-                previewPane.innerHTML += formatLine(`&7When on ${slot}:`); 
-              }
-              
-                stats.forEach(({ stat, value }) => {
-                    const statName = stat.replace(/([A-Z])/g, ' $1').trim();
-                    let displayValue = '';
-                    if (String(value).includes('%')) {
-                        displayValue = value.startsWith('+') ? value : `+${value}`;
-                    } else {
-                        const numVal = parseFloat(value);
-                        displayValue = numVal > 0 ? `+${numVal}` : String(numVal);
-                    }
-                    previewPane.innerHTML += formatLine(`&9 ${displayValue} ${statName}`);
-                });
+        // Only slots that actually have attributes in them.
+        const slots = Object.entries(raw.Attributes || {}).filter(([, attrs]) => attrs && Object.keys(attrs).length);
+        for (const [slot, attrs] of slots) {
+            lines.push('<div class="mc-separator"></div>');
+            lines.push(formatLine(`&7${SLOT_LABELS[slot] || `When in ${slot}:`}`));
+            for (const [attr, value] of Object.entries(attrs)) {
+                lines.push(formatLine(formatAttribute(attr, value)));
             }
         }
+
+        previewPane.innerHTML = lines.join('');
     }
 });

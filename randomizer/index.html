@@ -72,6 +72,7 @@
   <div class="container-fluid"> <!-- Use fluid container for more space -->
     <h1>RPG Item Randomizer</h1>
     <p>Select filters and a level to generate a scaled item.</p>
+    <p id="loadStatus" class="small text-muted">Loading items…</p>
 
     <!-- Filters -->
     <div class="form-row">
@@ -98,7 +99,7 @@
     <div class="form-row">
         <div class="form-group col-md-3">
             <label for="itemLevel">Item Level</label>
-            <input type="number" class="form-control" id="itemLevel" value="1" min="1" />
+            <input type="number" class="form-control" id="itemLevel" value="1" min="0" max="7" />
         </div>
     </div>
 
@@ -125,6 +126,7 @@
         <div id="previewPane">
           <!-- Preview will be generated here -->
         </div>
+        <p id="scaleInfo" class="small text-muted mt-2"></p>
       </div>
 
     </div> <!-- /outputSection -->
@@ -132,9 +134,10 @@
   </div> <!-- /container-fluid -->
 
   <!-- Libraries -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.2/papaparse.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
-  <!-- Cache-busting ?v=3 -->
-  <script src="randomizer.js?v=3"></script>
+  <!-- Cache-busting ?v=4 -->
+  <script src="../common/items.js?v=4"></script>
+  <script src="../common/scaling.js?v=4"></script>
+  <script src="randomizer.js?v=4"></script>
 </body>
 </html>
