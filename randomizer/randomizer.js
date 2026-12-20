@@ -50,7 +50,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const typeFilter = document.getElementById('typeFilter');
     const levelInput = document.getElementById('itemLevel');
     const generateBtn = document.getElementById('generateBtn');
-    const loadStatus = document.getElementById('loadStatus');
+    const matchCount = document.getElementById('matchCount');
     const outputSection = document.getElementById('outputSection');
     const outputCommand = document.getElementById('outputCommand');
     const copyBtn = document.getElementById('copyBtn');
@@ -70,16 +70,38 @@ document.addEventListener('DOMContentLoaded', () => {
         populateSelect(classFilter, [...new Set(items.flatMap(i => i.classes))].sort());
         populateSelect(typeFilter, [...new Set(items.flatMap(i => i.types))].sort());
 
-        loadStatus.textContent = `${items.length} items loaded from ${DATA_PATH.split('/').pop()}.`;
-        if (warning) {
-          loadStatus.classList.add('text-danger');  // show the status in red
-          loadStatus.textContent += ` Warning: ${warning}. Where a key is repeated, only the last copy was used.`;
-        }
+        // Problems in the YAML (e.g. a repeated key) only go to the browser console.
+        if (warning) console.warn(`GrindPool.yml: ${warning}. Where a key is repeated, only the last copy was used.`);
+        updateMatchCount();
       })
       .catch(err => {
-        loadStatus.classList.add('text-danger');
-        loadStatus.textContent = `Error loading items: ${err.message}`;
+        matchCount.classList.add('text-danger');  // show the message in red
+        matchCount.textContent = `Error loading items: ${err.message}`;
       });
+
+    // Recount the matching items whenever a filter changes.
+    [rarityFilter, classFilter, typeFilter].forEach(select => select.addEventListener('change', updateMatchCount));
+
+    // The items that match all three filters. An item with two classes
+    // (e.g. 'Dreadnaught, Faithless') matches either one.
+    function currentMatches() {
+      const rarity = rarityFilter.value;
+      const cls = classFilter.value;
+      const type = typeFilter.value;
+      return allItems.filter(item =>
+        (rarity === 'Any' || item.rarity === rarity) &&
+        (cls === 'Any' || item.classes.includes(cls)) &&
+        (type === 'Any' || item.types.includes(type)));
+    }
+
+    // Shows e.g. '183 matching items' under the filters, and disables the button when there are none.
+    function updateMatchCount() {
+      const n = currentMatches().length;
+      matchCount.textContent = n === 0
+        ? 'No items match these filters.'
+        : `${n} matching item${n === 1 ? '' : 's'}`;
+      generateBtn.disabled = n === 0;
+    }
 
     // Adds one <option> to a dropdown for each value.
     function populateSelect(selectElement, values) {
@@ -98,17 +120,7 @@ document.addEventListener('DOMContentLoaded', () => {
         alert(`Item level must be a whole number from 0 to ${RPGScaling.MAX_LEVEL}.`);
         return;
       }
-      const rarity = rarityFilter.value;
-      const cls = classFilter.value;
-      const type = typeFilter.value;
-
-      // Keep the items that match all three filters. An item with two classes
-      // (e.g. 'Dreadnaught, Faithless') matches either one.
-      const matches = allItems.filter(item =>
-        (rarity === 'Any' || item.rarity === rarity) &&
-        (cls === 'Any' || item.classes.includes(cls)) &&
-        (type === 'Any' || item.types.includes(type)));
-
+      const matches = currentMatches();
       if (matches.length === 0) {
         alert('No items match your criteria. Please try a different combination.');
         return;
@@ -120,7 +132,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       outputCommand.value = generateItemYaml(item, result, level);
       generateItemPreview(result.raw);
-      showScaleInfo(result, matches.length);
+      showScaleInfo(result);
       outputSection.style.display = 'flex';  // un-hide the output area
     });
 
@@ -150,13 +162,34 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
 
-    // The small line under the preview: how many items matched, and what was scaled.
-    function showScaleInfo(result, poolSize) {
-      const lines = [`Picked from ${poolSize} matching item${poolSize === 1 ? '' : 's'}.`];
-      if (result.note) lines.push(result.note);
-      else if (result.changes.length === 0) lines.push('This item has no values that scale.');
-      else lines.push('Scaled: ' + result.changes.map(c => `${c.what} ${c.from} → ${c.to}`).join(', '));
-      scaleInfo.textContent = lines.join(' ');
+    // The block under the preview listing what was scaled, one value per line, e.g.
+    //   Scaled values
+    //   • Feet: Armor 1 → 6
+    //   • Protection (enchantment) 1 → 12
+    function showScaleInfo(result) {
+      scaleInfo.innerHTML = '';  // clear the previous item's list
+      const heading = document.createElement('h5');
+      heading.textContent = 'Scaled values';
+      scaleInfo.append(heading);
+
+      if (result.note || result.changes.length === 0) {
+        const p = document.createElement('p');
+        p.className = 'text-muted';
+        p.textContent = result.note || 'This item has no values that scale.';
+        scaleInfo.append(p);
+        return;
+      }
+
+      const list = document.createElement('ul');
+      for (const c of result.changes) {
+        const label = c.enchantment
+          ? `${enchantmentName(c.enchantment)} (enchantment)`
+          : `${c.slot}: ${attributeName(c.attribute)}`;
+        const li = document.createElement('li');
+        li.textContent = `${label} ${c.from} → ${c.to}`;
+        list.append(li);
+      }
+      scaleInfo.append(list);
     }
 
     // --- Preview ---

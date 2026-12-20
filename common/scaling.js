@@ -109,7 +109,9 @@
   //   raw     - the new item, ready to write out as YAML
   //   scaled  - true if it was scaled, false if left unchanged
   //   note    - why it was left unchanged (or null)
-  //   changes - list of { what, from, to } for every value that changed
+  //   changes - list of every value that changed, e.g.
+  //             { what: 'Feet Armor', slot: 'Feet', attribute: 'Armor', from: 1, to: 72 }
+  //             { what: 'PROTECTION', enchantment: 'PROTECTION', from: 1, to: 105 }
   // The original item is never modified.
   function scaleItem(item, level, rng = Math.random) {
     const raw = structuredClone(item.raw); // a full copy we can change freely
@@ -135,7 +137,7 @@
         if (!column || !sign) continue; // not in the chart, or not a placeholder: leave it
         const newValue = sign * roll(SCALING_CHART[column][level], rng);
         attrs[attr] = newValue;
-        changes.push({ what: `${slot} ${attr}`, from: value, to: newValue });
+        changes.push({ what: `${slot} ${attr}`, slot, attribute: attr, from: value, to: newValue });
       }
     }
 
@@ -147,7 +149,7 @@
         const column = ENCHANT_COLUMN[e.name.toUpperCase()];
         if (!column || e.level !== 1) return str; // not in the chart, or not level 1: keep as written
         e.level = roll(SCALING_CHART[column][level], rng);
-        changes.push({ what: e.name, from: 1, to: e.level });
+        changes.push({ what: e.name, enchantment: e.name, from: 1, to: e.level });
         return RPGItems.formatEnchant(e); // written back in the original 'NAME:N' or 'NAME N' style
       });
     }

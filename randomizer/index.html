@@ -16,17 +16,36 @@
       padding: 2rem; 
     }
 
-    /* --- New Preview Pane Styles --- */
+    /* --- Preview pane, styled like Minecraft's item tooltip --- */
+    /* --mc-px is the size of one "game pixel" on screen; the shadow offset and border use it. */
     #previewPane {
+      --mc-px: 2px;
+      position: relative;            /* so the border frame below can be placed inside it */
       font-family: 'VT323', monospace; /* Pixel font */
       font-size: 1.5rem; /* Make pixel font readable */
       line-height: 1.2;
-      background-color: #0d001a; /* Dark purple background */
-      border: 2px solid #2a002a;
-      padding: 0.75rem;
-      border-radius: 4px;
+      /* The game's tooltip background: very dark purple (0xF0100010). Drawn solid here,
+         because the page behind it is white rather than the game world. */
+      background-color: #100010;
+      padding: calc(var(--mc-px) * 6);
+      /* The game draws tooltips with the corner pixels missing; this cuts those corners off. */
+      clip-path: polygon(var(--mc-px) 0, calc(100% - var(--mc-px)) 0, 100% var(--mc-px),
+                         100% calc(100% - var(--mc-px)), calc(100% - var(--mc-px)) 100%,
+                         var(--mc-px) 100%, 0 calc(100% - var(--mc-px)), 0 var(--mc-px));
       color: #FFFFFF; /* Default color: white */
+      text-shadow: var(--mc-px) var(--mc-px) 0 #3F3F3F; /* white text's shadow */
       min-height: 400px;
+    }
+
+    /* The thin border just inside the edge: purple fading from violet at the top
+       (0x505000FF) to darker at the bottom (0x5028007F), both partly see-through. */
+    #previewPane::before {
+      content: '';
+      position: absolute;
+      inset: var(--mc-px);
+      border: var(--mc-px) solid;
+      border-image: linear-gradient(to bottom, rgba(80, 0, 255, 0.31), rgba(40, 0, 127, 0.31)) 1;
+      pointer-events: none;
     }
 
     #previewPane div {
@@ -42,23 +61,24 @@
     }
 
     /* --- Minecraft Color Codes --- */
-    /* Colors */
-    .mc-0 { color: #000000; } /* Black */
-    .mc-1 { color: #0000AA; } /* Dark Blue */
-    .mc-2 { color: #00AA00; } /* Dark Green */
-    .mc-3 { color: #00AAAA; } /* Dark Aqua */
-    .mc-4 { color: #AA0000; } /* Dark Red */
-    .mc-5 { color: #AA00AA; } /* Dark Purple */
-    .mc-6 { color: #FFAA00; } /* Gold */
-    .mc-7 { color: #AAAAAA; } /* Gray */
-    .mc-8 { color: #555555; } /* Dark Gray */
-    .mc-9 { color: #5555FF; } /* Blue (for stats) */
-    .mc-a { color: #55FF55; } /* Green */
-    .mc-b { color: #55FFFF; } /* Aqua (Unique) */
-    .mc-c { color: #FF5555; } /* Red */
-    .mc-d { color: #FF55FF; } /* Light Purple */
-    .mc-e { color: #FFFF55; } /* Yellow */
-    .mc-f { color: #FFFFFF; } /* White */
+    /* Each color has the game's text color and its shadow color (from the Minecraft Wiki,
+       "Formatting codes"). The shadow sits one game pixel down and to the right. */
+    .mc-0 { color: #000000; text-shadow: var(--mc-px) var(--mc-px) 0 #000000; } /* Black */
+    .mc-1 { color: #0000AA; text-shadow: var(--mc-px) var(--mc-px) 0 #00002A; } /* Dark Blue */
+    .mc-2 { color: #00AA00; text-shadow: var(--mc-px) var(--mc-px) 0 #002A00; } /* Dark Green */
+    .mc-3 { color: #00AAAA; text-shadow: var(--mc-px) var(--mc-px) 0 #002A2A; } /* Dark Aqua */
+    .mc-4 { color: #AA0000; text-shadow: var(--mc-px) var(--mc-px) 0 #2A0000; } /* Dark Red */
+    .mc-5 { color: #AA00AA; text-shadow: var(--mc-px) var(--mc-px) 0 #2A002A; } /* Dark Purple */
+    .mc-6 { color: #FFAA00; text-shadow: var(--mc-px) var(--mc-px) 0 #3F2A00; } /* Gold */
+    .mc-7 { color: #AAAAAA; text-shadow: var(--mc-px) var(--mc-px) 0 #2A2A2A; } /* Gray */
+    .mc-8 { color: #555555; text-shadow: var(--mc-px) var(--mc-px) 0 #151515; } /* Dark Gray */
+    .mc-9 { color: #5555FF; text-shadow: var(--mc-px) var(--mc-px) 0 #15153F; } /* Blue (for stats) */
+    .mc-a { color: #55FF55; text-shadow: var(--mc-px) var(--mc-px) 0 #153F15; } /* Green */
+    .mc-b { color: #55FFFF; text-shadow: var(--mc-px) var(--mc-px) 0 #153F3F; } /* Aqua (Unique) */
+    .mc-c { color: #FF5555; text-shadow: var(--mc-px) var(--mc-px) 0 #3F1515; } /* Red */
+    .mc-d { color: #FF55FF; text-shadow: var(--mc-px) var(--mc-px) 0 #3F153F; } /* Light Purple */
+    .mc-e { color: #FFFF55; text-shadow: var(--mc-px) var(--mc-px) 0 #3F3F15; } /* Yellow */
+    .mc-f { color: #FFFFFF; text-shadow: var(--mc-px) var(--mc-px) 0 #3F3F3F; } /* White */
 
     /* Formatting */
     .mc-l { font-weight: bold; } /* Bold */
@@ -72,7 +92,6 @@
   <div class="container-fluid"> <!-- Use fluid container for more space -->
     <h1>RPG Item Randomizer</h1>
     <p>Select filters and a level to generate a scaled item.</p>
-    <p id="loadStatus" class="small text-muted">Loading items…</p>
 
     <!-- Filters -->
     <div class="form-row">
@@ -95,6 +114,8 @@
         </select>
       </div>
     </div>
+    <!-- How many items match the filters; updated whenever a filter changes -->
+    <p id="matchCount" class="text-muted"></p>
     
     <div class="form-row">
         <div class="form-group col-md-3">
@@ -126,7 +147,8 @@
         <div id="previewPane">
           <!-- Preview will be generated here -->
         </div>
-        <p id="scaleInfo" class="small text-muted mt-2"></p>
+        <!-- What was scaled, one value per line -->
+        <div id="scaleInfo" class="mt-3"></div>
       </div>
 
     </div> <!-- /outputSection -->
@@ -135,9 +157,9 @@
 
   <!-- Libraries -->
   <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
-  <!-- Cache-busting ?v=4 -->
-  <script src="../common/items.js?v=4"></script>
-  <script src="../common/scaling.js?v=4"></script>
-  <script src="randomizer.js?v=4"></script>
+  <!-- Cache-busting ?v=5 -->
+  <script src="../common/items.js?v=5"></script>
+  <script src="../common/scaling.js?v=5"></script>
+  <script src="randomizer.js?v=5"></script>
 </body>
 </html>
