@@ -1,7 +1,7 @@
 
 #===============     GRINDPOOL     ===============
 AberrantFlesh:
-  Id: ghast_tear
+  Id: GHAST_TEAR
   Model: trinket1
   Display: '&1&lAberrant Flesh'
   Lore:
@@ -19,7 +19,7 @@ AberrantFlesh:
   Options:
     PreventStacking: true
 ActiveSteps:
-  Id: Leather_boots
+  Id: LEATHER_BOOTS
   Display: '&1&lActive Steps'
   Lore:
   - '&1&oDid you reach your goal?'
@@ -46,7 +46,7 @@ ActiveSteps:
     - HIDE_ARMOR_TRIM
     - HIDE_DYE
 AdventurersSpirit:
-  Id: player_head
+  Id: PLAYER_HEAD
   Display: '&b&lAdventurer<&sq>s Spirit'
   Lore:
   - '&7Regeneration I'
@@ -169,7 +169,7 @@ AegisofVines:
   - HIDE_UNBREAKABLE
   - HIDE_ADDITIONAL_TOOLTIP
 AllConsumingRage:
-  Id: player_head
+  Id: PLAYER_HEAD
   Display: '&b&lAll-Consuming Rage'
   Lore:
   - '&7Bulwark I'
@@ -201,7 +201,7 @@ AllConsumingRage:
     PreventStacking: true
     SkinTexture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTlhYmFmZjA3Y2E2YmI1Yzk3NTU3MzhmN2I0ZjgyMTU4NTQyNWM5YzFmYzZhZTkyYzE5MzA3NDRhYjZkM2JiMiJ9fX0=
 AncientOne:
-  Id: player_head
+  Id: PLAYER_HEAD
   Display: '&5&lAncient One'
   Lore:
   - '&7Vitality I'
@@ -223,7 +223,7 @@ AncientOne:
     PreventStacking: true
     SkinTexture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNzk3MjNlNTIwYjMwNzAwZTNiYzUzZTg1MjYyMDdlMjJhZjdmZjhmOTY2ODk3OTVmYzk0OWZhYmQ4ZDk4NDcxNSJ9fX0=
 AncientKeepsake:
-  Id: ghast_tear
+  Id: GHAST_TEAR
   Model: trinket3
   Display: '&5&lAncient Keepsake'
   Lore:
@@ -329,11 +329,11 @@ Anti-Hero:
   Hide:
     - HIDE_UNBREAKABLE
 Apathy:
-  Id: player_head
+  Id: PLAYER_HEAD
   Display: '&5&lApathy'
   Lore:
   - '&7Potency I'
-  - '&7Dodge Change +5%'
+  - '&7Dodge Chance +5%'
   - '&5&oEverything is so hard.'
   - ''
   - '&9[Level 1]'
@@ -413,7 +413,7 @@ Archaona:
   Hide:
     - HIDE_UNBREAKABLE
 ArclightBow:
-  Id: bow
+  Id: BOW
   Model: bow25
   Display: '&5&lArclight Bow'
   Lore:
@@ -467,7 +467,7 @@ ArrivalatDawn:
     - HIDE_ADDITIONAL_TOOLTIP
     - HIDE_UNBREAKABLE
 AshesofDefeat:
-  Id: ghast_tear
+  Id: GHAST_TEAR
   Model: trinket181
   Display: '&5&lAshes of Defeat'
   Lore:
@@ -494,7 +494,7 @@ AshesofDefeat:
       MovementSpeed: +1%
       Damage: +1
 AshesofRegret:
-  Id: gunpowder
+  Id: GUNPOWDER
   Display: '&1&lAshes of Regret'
   Lore:
   - '&1&oYou won<&sq>t be able to live without it.'
@@ -531,7 +531,7 @@ AuburdeansCaretaker:
   Hide:
   - HIDE_UNBREAKABLE
 Autumn:
-  Id: ghast_tear
+  Id: GHAST_TEAR
   Model: trinket36
   Display: '&b&lAutumn'
   Lore:
@@ -550,7 +550,7 @@ Autumn:
       Damage: +1
       Luck: +1
 AwakenedRosary:
-  Id: ghast_tear
+  Id: GHAST_TEAR
   Model: trinket165
   Display: '&1&lAwakened Rosary'
   Lore:
@@ -568,7 +568,7 @@ AwakenedRosary:
       Health: +1
       ArmorToughness: +1
 AxolotlsLastGift:
-  Id: tropical_fish
+  Id: TROPICAL_FISH
   Display: '&5&lAxolotl<&sq>s Last Gift'
   Lore:
   - '&5&oEven after you betrayed him, he'
@@ -587,7 +587,7 @@ AxolotlsLastGift:
       MovementSpeed: +1%
       AttackSpeed: +1%
 BagofStarDust:
-  Id: ghast_tear
+  Id: GHAST_TEAR
   Model: trinket46
   Display: '&1&lBag of Star Dust'
   Lore:
@@ -627,7 +627,7 @@ BambooBlade:
   Hide:
     - HIDE_UNBREAKABLE
 BanditChainmail:
-  Id: chainmail_chestplate
+  Id: CHAINMAIL_CHESTPLATE
   Display: '&2&lBandit Chainmail'
   Lore:
   - '&2&oPerfect for raiding and pillaging.'
@@ -651,7 +651,7 @@ BanditChainmail:
     - HIDE_UNBREAKABLE
     - HIDE_ARMOR_TRIM
 BanditHuntingVest:
-  Id: chainmail_chestplate
+  Id: CHAINMAIL_CHESTPLATE
   Display: '&1&lBandit Hunting Vest'
   Lore:
   - '&1&oEvery day is a good day for hunting'
@@ -676,7 +676,7 @@ BanditHuntingVest:
     - HIDE_UNBREAKABLE
     - HIDE_ARMOR_TRIM
 BaneoftheKingdom:
-  Id: netherite_sword
+  Id: NETHERITE_SWORD
   Model: sword181
   Display: '&b&lBane of the Kingdom'
   Lore:
@@ -702,7 +702,7 @@ BaneoftheKingdom:
   Hide:
     - HIDE_UNBREAKABLE
 BarbedBlade:
-  Id: netherite_sword
+  Id: NETHERITE_SWORD
   Model: sword137
   Display: '&5&lBarbed Blade'
   Lore:
@@ -725,7 +725,7 @@ BarbedBlade:
   Hide:
     - HIDE_UNBREAKABLE
 BartsLute:
-  Id: netherite_sword
+  Id: NETHERITE_SWORD
   Model: sword322
   Display: '&b&lBart<&sq>s Lute'
   Lore:
@@ -781,7 +781,7 @@ BasaltBreaker:
   Hide:
     - HIDE_UNBREAKABLE
 BasicBreastplate:
-  Id: leather_Chestplate
+  Id: LEATHER_CHESTPLATE
   Display: '&2&lBasic Breastplate'
   Lore:
   - '&2&oIt<&sq>s not much, but it might save'
@@ -803,10 +803,10 @@ BasicBreastplate:
     - HIDE_UNBREAKABLE
     - HIDE_DYE
 BastionBreaker:
-  Id: piglin_head
+  Id: PIGLIN_HEAD
   Display: '&b&lBastion Breaker'
   Lore:
-  - '&7Fire resistance.'
+  - '&7Fire Resistance'
   - '&cCurse of Gold' #Grants extra currency per activity but also fucks with you
   - '&b&oYou will find riches among the remnants.'
   - ''
@@ -823,8 +823,10 @@ BastionBreaker:
       Health: +1
   Options:
     Unbreakable: true
+  Hide:
+  - HIDE_UNBREAKABLE
 BeneaththeStone:
-  Id: netherite_chestplate
+  Id: NETHERITE_CHESTPLATE
   Display: '&5&lBeneath the Stone'
   Lore:
   - '&7Vitality I'
@@ -872,8 +874,10 @@ BerserkersRage:
   - CRITICAL_STRIKE_DAMAGE 1 ADDITIVE
   Options:
     Unbreakable: true
+  Hide:
+  - HIDE_UNBREAKABLE
 Betrayal:
-  Id: netherite_sword
+  Id: NETHERITE_SWORD
   Model: sword325
   Display: '&b&lBetrayal'
   Lore:
@@ -976,8 +980,10 @@ BizarreBlade:
       AttackSpeed: -40%
   Options:
     Unbreakable: true
+  Hide:
+  - HIDE_UNBREAKABLE
 BlackCrown:
-  Id: player_head
+  Id: PLAYER_HEAD
   Display: '&5&lBlack Crown'
   Lore:
   - '&5&oIt is easy to see the darkness from here.'
@@ -1001,7 +1007,7 @@ BlackCrown:
     PreventStacking: true
     SkinTexture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYjg2NmE3N2I0NzJjNzJmNTEzMTE5MWM2ZDUyMWVkNmEzMWY3ZTU2MjBlNzcyZjE5NDRjNDJjMTFhOTBlYTZkZCJ9fX0=
 BlackHoleBlade:
-  Id: Netherite_Sword
+  Id: NETHERITE_SWORD
   Model: sword3
   Display: '&d&lBlackHole Blade'
   Lore:
@@ -1035,7 +1041,7 @@ BlackHoleBlade:
   Options:
     Unbreakable: true
 BlackLotus:
-  Id: ghast_tear
+  Id: GHAST_TEAR
   Model: trinket53
   Display: '&b&lBlack Lotus'
   Lore:
@@ -1062,7 +1068,7 @@ BlackLotus:
       KnockbackResistance: +0.5
       MovementSpeed: +1%
 BlackMarketNotes:
-  Id: book
+  Id: BOOK
   Display: '&b&lBlack Market Notes'
   Lore:
   - '&7Invisibility'
@@ -1251,8 +1257,6 @@ BlessedCopperLoop:
       MovementSpeed: +1%
       ArmorToughness: 1
       KnockbackResistance: 1
-  Options:
-    PreventStacking: true
 BlightedJewels:
   Id: GHAST_TEAR
   Model: trinket135
@@ -1530,7 +1534,7 @@ BloodyDrapes:
   - HIDE_UNBREAKABLE
   - HIDE_ARMOR_TRIM
 BloodyEve:
-  Id: leather_boots
+  Id: LEATHER_BOOTS
   Display: '&5&lBloody Eve'
   Lore:
   - '&7Vitality I'
@@ -2004,6 +2008,7 @@ BottleofPoison:
       AttackSpeed: +1%
       MovementSpeed: +1%
   Options:
+    Unbreakable: true
     PreventStacking: true
   Hide:
   - HIDE_UNBREAKABLE
@@ -2029,6 +2034,7 @@ BrainFreeze:
       Health: 1
       MovementSpeed: -1%
   Options:
+    Unbreakable: true
     SkinTexture: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZDQ5YWUwZGQ3OTUxODE5MDBlYjI1MTdkYWJhZWU4NzEwNDMxOWE5MGJmZjRjYTUxYzk4NTUwZDllNmJmNGJiYSJ9fX0=
     PreventStacking: true
   Hide:
@@ -2170,7 +2176,7 @@ BrokenLullaby:
   Options:
     PreventStacking: true
 BubblingBlackspot:
-  Id: ghast_tear
+  Id: GHAST_TEAR
   Model: trinket16
   Display: '&1&lBubbling Blackspot'
   Lore:
@@ -2826,7 +2832,7 @@ ChorusofVirtue:
   - '&5&ostopped.'
   - ''
   - '&9[Level 1]'
-  - '&9[All Classes'
+  - '&9[All Classes]'
   - '&9[Chestplate]'
   Enchantments:
   - PROTECTION_ENVIRONMENTAL:1
@@ -3079,6 +3085,8 @@ CombatDummyArm:
   Options:
     Unbreakable: true
     PreventStacking: true
+  Hide:
+  - HIDE_UNBREAKABLE
 CommandersPlate:
   Id: IRON_CHESTPLATE
   Display: '&b&lCommander<&sq>s Plate'
@@ -3190,12 +3198,13 @@ CopperBinoculars:
       Health: 1
       ArmorToughness: 1
   Options:
+    Unbreakable: true
     PreventStacking: true
   Hide:
   - HIDE_UNBREAKABLE
   - HIDE_ARMOR_TRIM
 CopperShortcap:
-  Id: ghast_tear
+  Id: GHAST_TEAR
   Model: trinket20
   Display: '&1&lCopper Shortcap'
   Lore:
@@ -3472,7 +3481,7 @@ CrookedGlass:
   Id: DIAMOND_CHESTPLATE
   Display: '&5&lCrooked Glass'
   Lore:
-  - '&7Dodge Change +10%'
+  - '&7Dodge Chance +10%'
   - '&cCurse of Regret'
   - '&5&oYou aren<&sq>t quite right.'
   - ''
@@ -3497,7 +3506,7 @@ CrookedGlass:
   - HIDE_UNBREAKABLE
   - HIDE_ARMOR_TRIM
 CrownoftheBrightNight:
-  Id: player_head
+  Id: PLAYER_HEAD
   Display: '&d&lCrown of the Bright Night'
   Lore:
   - '&7Bulwark I'
@@ -4242,8 +4251,8 @@ DeadManWalking:
   Model: sword411
   Display: '&5&lDead Man Walking'
   Lore:
-  - '&7Crit Chance +10%'
-  - '&7Crit Damage +50%'
+  - '&7Crit Chance +5%'
+  - '&7Crit Damage +100%'
   - '&5&oDon<&sq>t you see?'
   - ''
   - '&9[Level 1]'
@@ -4459,12 +4468,14 @@ Deathscream:
   - '&9[All Classes]'
   - '&9[Trinket]'
   Attributes:
-    Offhand:
+    OffHand:
       Damage: +1%
       Health: -1%
       EntityInteractionRange: +1
   Options:
     Unbreakable: true
+  Hide:
+  - HIDE_UNBREAKABLE
 DeathsHook:
   Id: NETHERITE_SWORD
   Model: sword159
@@ -4598,7 +4609,7 @@ DecayingBow:
   Hide:
   - HIDE_UNBREAKABLE
 DecayingPinkspot:
-  Id: ghast_tear
+  Id: GHAST_TEAR
   Model: trinket14
   Display: '&5&lDecaying Pinkspot'
   Lore:
@@ -4726,7 +4737,7 @@ DelicateStarfish:
   Options:
     PreventStacking: true
 DelusionsManifest:
-  Id: iron_leggings
+  Id: IRON_LEGGINGS
   Display: '&1&lDelusions Manifest'
   Lore:
   - '&1&oWhat do you mean I<&sq>m not wearing'
@@ -4838,7 +4849,7 @@ DestinedforGreatness:
   Lore:
 #  - '&7Cleansing I'
   - '&7Vampiric I'
-  - '&7Dodge Change +10%'
+  - '&7Dodge Chance +10%'
   - '&b&oThe gods smile upon those who'
   - '&b&ofollow their teachings and signs.'
   - '&b&oYour destiny is tied to them.'
@@ -4951,7 +4962,7 @@ DianaBladeoftheMartyr:
   Hide:
   - HIDE_UNBREAKABLE
 DietyCrystal:
-  Id: ghast_tear
+  Id: GHAST_TEAR
   Model: trinket10
   Display: '&5&lDiety Crystal'
   Lore:
@@ -5292,6 +5303,7 @@ DoomedShell:
       Damage: 1
       MovementSpeed: +1%
   Options:
+    Unbreakable: true
     PreventStacking: true
   Hide:
   - HIDE_UNBREAKABLE
@@ -5380,7 +5392,7 @@ DrapesofValor:
   - HIDE_UNBREAKABLE
   - HIDE_ARMOR_TRIM
 DreadHelm:
-  Id: player_head
+  Id: PLAYER_HEAD
   Display: '&5&lDread Helm'
   Lore:
   - '&5&oYou are fear incarnate.'
@@ -5575,7 +5587,7 @@ DuelersBlade:
   Hide:
   - HIDE_UNBREAKABLE
 DullLux:
-  Id: ghast_tear
+  Id: GHAST_TEAR
   Model: trinket19
   Display: '&5&lDull Lux'
   Lore:
@@ -5753,7 +5765,7 @@ EffortLeggings:
   Id: LEATHER_LEGGINGS
   Display: '&5&lEffort Leggings'
   Lore:
-  - '&7Dodge Change +5%'
+  - '&7Dodge Chance +5%'
   - '&5&oPut your back into it!'
   - ''
   - '&9[Level 1]'
@@ -5806,7 +5818,7 @@ EmbalmersShoes:
   Display: '&5&lEmbalmer<&sq>s Shoes'
   Lore:
   - '&7Vitality I'
-  - '&7Dodge Change +10%'
+  - '&7Dodge Chance +10%'
   - '&5&oGlistening in oil.'
   - ''
   - '&9[Level 1]'
@@ -6390,7 +6402,7 @@ FaceWrecker:
   Hide:
   - HIDE_UNBREAKABLE
 FadedMap: 
-  Id: filled_map
+  Id: FILLED_MAP
   Display: '&b&lFaded Map'
   Lore:
   - '&b&oLooks like there once was a path'
@@ -6913,7 +6925,7 @@ FireyHatred:
   Hide:
   - HIDE_UNBREAKABLE
 Fish:
-  Id: cod
+  Id: COD
   Display: '&5&lFish'
   Lore:
   - '&5&oNow we wait for turn 5.'
@@ -6955,7 +6967,7 @@ FlameofInsanity:
   Options:
     PreventStacking: true
 FlamingCrown:
-  Id: player_head
+  Id: PLAYER_HEAD
   Display: '&b&lFlaming Crown'
   Lore:
   - '&7Fire Resistance'
@@ -7027,7 +7039,7 @@ Flare:
   - POWER 1
   - QUICK_CHARGE:1
   Attributes:
-    Mainhand:
+    MainHand:
       MovementSpeed: +1%
       Armor: 1
   Options:
@@ -7409,7 +7421,7 @@ ForemansShoes:
   - HIDE_UNBREAKABLE
   - HIDE_ARMOR_TRIM
 FortitudeHelm:
-  Id: player_head
+  Id: PLAYER_HEAD
   Display: '&5&lFortitude Helm'
   Lore:
   - '&5&oOur best option is to put up walls'
@@ -7752,6 +7764,7 @@ FullFlask:
     Saturation: 20
     CanAlwaysEat: true
   Options:
+    Unbreakable: true
     PreventStacking: true
   Hide:
   - HIDE_UNBREAKABLE
@@ -7831,7 +7844,7 @@ FuneralHelm:
   - HIDE_ARMOR_TRIM
   - HIDE_DYE
 FurnaceCore:
-  Id: magma_cream
+  Id: MAGMA_CREAM
   Display: '&b&lFurnace Core'
   Lore:
   - '&cCurse of Flame' #Grants you fire resistance but sets your house on fire
@@ -8166,7 +8179,7 @@ GlaringEye:
   - '&9[All Classes]'
   - '&9[Trinket]'
   Attributes:
-    Offhand:
+    OffHand:
       AttackSpeed: +1%
       Luck: 1
       Health: 1
@@ -8472,7 +8485,7 @@ GodsHand:
       MovementSpeed: +1%
       AttackSpeed: -19%
       ArmorToughness: 1
-    Offhand:
+    OffHand:
       Damage: 1
       ArmorToughness: 1
       MovementSpeed: +1%
@@ -8532,7 +8545,7 @@ GoldenAnkh:
   Options:
     PreventStacking: true
 GoldenBrush:
-  Id: ghast_tear
+  Id: GHAST_TEAR
   Model: admin5
   Display: '&b&lGolden Brush'
   Lore:
@@ -8580,7 +8593,7 @@ GoldenWail:
   - '&7Scattershot I'
   - '&b&oA swift death would be a kindness.'
   - ''
-  - '&9Level 12]'
+  - '&9[Level 12]'
   - '&9[All Classes]'
   - '&9[Bow]'
   Enchantments:
@@ -8758,7 +8771,7 @@ GraspingVines:
   - HIDE_ARMOR_TRIM
   - HIDE_DYE
 GravediggersHandbook:
-  Id: book
+  Id: BOOK
   Display: '&1&lGravedigger<&sq>s Handbook'
   Lore:
   - '&1&oIt<&sq>s very detailed...'
@@ -9013,7 +9026,7 @@ GuardsWickedBlade:
   - '&2&oStay back, beast.'
   - ''
   - '&9[Level 1]'
-  - '&9[All Classses]'
+  - '&9[All Classes]'
   - '&9[Medium]'
   Enchantments:
   - DAMAGE_ALL:1
@@ -9079,7 +9092,7 @@ GuidingLight:
   Hide:
   - HIDE_UNBREAKABLE
 GuidingPath:
-  Id: Golden_Helmet
+  Id: GOLDEN_HELMET
   Display: '&1&lGuiding Path'
   Lore:
   - '&1&oTwo paths diverge at a road. Try'
@@ -10060,7 +10073,7 @@ IckyCookie:
   - '&9[All Classes]'
   - '&9[Trinket]'
   Attributes:
-    Offhand:
+    OffHand:
       AttackSpeed: +1%
       Damage: 1
       Health: 1
@@ -10580,7 +10593,7 @@ KillerInstinct:
   Hide:
   - HIDE_UNBREAKABLE
 KindredsMask:
-  Id: player_head
+  Id: PLAYER_HEAD
   Display: '&b&lKindred<&sq>s Mask'
   Lore:
   - '&7Vitality I'
@@ -10762,7 +10775,7 @@ KorthusSeal:
   - '&9[All Classes]'
   - '&9[Trinket]'
   Attributes:
-    Offhand:
+    OffHand:
       AttackSpeed: +1%
       MovementSpeed: +1%
       ArmorToughness: 1
@@ -11530,8 +11543,8 @@ LinkLeggings:
   - HIDE_UNBREAKABLE
   - HIDE_ARMOR_TRIM
 LivelyLegs:
-  Id: Diamond_LEGGINGS
-  Display: '&5&Lively Legs'
+  Id: DIAMOND_LEGGINGS
+  Display: '&5&lLively Legs'
   Lore:
   - '&5&oYou are just the best.'
   - ''
@@ -11623,6 +11636,7 @@ LivingOre:
       Damage: 1
       MovementSpeed: +1%
   Options:
+    Unbreakable: true
     PreventStacking: true
   Hide:
   - HIDE_UNBREAKABLE
@@ -12026,7 +12040,7 @@ LucidSteps:
   - HIDE_ARMOR_TRIM
   - HIDE_DYE
 LumpofCoal:
-  Id: Coal
+  Id: COAL
   Display: '&5&lLump of Coal'
   Lore:
   - '&7Aegis I'
@@ -12045,7 +12059,7 @@ LumpofCoal:
   Options:
     PreventStacking: true
 HunkofDiamond:
-  Id: diamond
+  Id: DIAMOND
   Display: '&b&lHunk of Diamond'
   Lore:
   - '&7Bulwark I'
@@ -12238,7 +12252,7 @@ MagneticCrystalBlade:
   Hide:
   - HIDE_UNBREAKABLE
 MailFraud:
-  Id: leather_boots
+  Id: LEATHER_BOOTS
   Display: '&b&lMail Fraud'
   Lore:
   - '&b&oNosy bitch.'
@@ -12730,7 +12744,7 @@ MoltenCore:
   Options:
     PreventStacking: true
 MomentinTime:
-  Id: clock
+  Id: CLOCK
   Display: '&b&lMoment in Time'
   Lore:
   - '&7Aegis I'
@@ -12775,7 +12789,7 @@ Moonstone:
   Options:
     PreventStacking: true
 MoralCompass:
-  Id: Compass
+  Id: COMPASS
   Display: '&b&lMoral Compass'
   Lore:
   - '&7Aegis I'
@@ -13026,7 +13040,7 @@ NixeasFolly:
   Hide:
   - HIDE_UNBREAKABLE
 NixeasStarfield:
-  Id: player_head
+  Id: PLAYER_HEAD
   Display: '&b&lNixea<&sq>s Starfield'
   Lore:
   - '&7Night Vision'
@@ -13861,7 +13875,7 @@ Persistence:
   - '&7Bulwark I'
   - '&7Sanctity I'
   - '&7Crit Chance +10%'
-  - '&7Dodge Change +10%'
+  - '&7Dodge Chance +10%'
   - '&b&oCome now, you can always do'
   - '&b&obetter than before.'
   - ''
@@ -14114,7 +14128,7 @@ PlotArmor:
   Id: GOLDEN_CHESTPLATE
   Display: '&5&lPlot Armor'
   Lore:
-  - '&7Dodge Change +10%'
+  - '&7Dodge Chance +10%'
   - '&5&oHow did you walk away from that'
   - '&5&owithout a scratch?'
   - ''
@@ -14431,7 +14445,7 @@ ProofofVictory:
   - HIDE_UNBREAKABLE
   - HIDE_ADDITIONAL_TOOLTIP
 ProtagonistSyndrome:
-  Id: emerald
+  Id: EMERALD
   Display: '&2&lProtagonist Syndrome'
   Lore:
   - '&2&oDon<&sq>t get too full of yourself.'
@@ -15123,7 +15137,7 @@ Roseplate:
   - HIDE_ARMOR_TRIM
   - HIDE_DYE
 Rotcap:
-  Id: ghast_tear
+  Id: GHAST_TEAR
   Model: trinket18
   Display: '&b&lRotcap'
   Lore:
@@ -15247,7 +15261,7 @@ RubyBoots:
   Id: LEATHER_BOOTS
   Display: '&5&lRuby Boots'
   Lore:
-  - '&7Regeneration I.'
+  - '&7Regeneration I'
   - '&5&oLined in blood.'
   - ''
   - '&9[Level 1]'
@@ -16363,7 +16377,7 @@ ShearingEdge:
   Hide:
     - HIDE_UNBREAKABLE
 SheepsMask:
-  Id: player_head
+  Id: PLAYER_HEAD
   Display: '&5&lSheep<&sq>s Mask'
   Lore:
   - '&7Vitality I'
@@ -16442,7 +16456,7 @@ ShinyEmeraldHelm:
   - HIDE_UNBREAKABLE
   - HIDE_ARMOR_TRIM
 ShinyGoldIngot:
-  Id: gold_ingot
+  Id: GOLD_INGOT
   Display: '&1&lShiny Gold Ingot'
   Lore:
   - '&1&oYou can<&sq>t find better gold.'
@@ -16850,7 +16864,7 @@ SleepyChestplate:
   Id: COPPER_CHESTPLATE
   Display: '&5&lSleepy Chestplate'
   Lore:
-  - '&7Dodge Change +10%'
+  - '&7Dodge Chance +10%'
   - '&5&oThe night commeth.'
   - ''
   - '&9[Level 1]'
@@ -17462,7 +17476,7 @@ StarlessVoid:
   Hide:
   - HIDE_ADDITIONAL_TOOLTIP
 StarryNight:
-  Id: player_head
+  Id: PLAYER_HEAD
   Display: '&5&lStarry Night'
   Lore:
   - '&5&oDo the stars speak or just explode'
@@ -18062,7 +18076,7 @@ StrugglePants:
   Id: LEATHER_LEGGINGS
   Display: '&5&lStruggle Pants'
   Lore:
-  - '&7Santity I'
+  - '&7Sanctity I'
   - '&cCurse of Rage I'
   - '&5&oIt is every god damn day.'
   - ''
@@ -18187,7 +18201,7 @@ Summer:
   Options:
     PreventStacking: true
 SummoningStone:
-  Id: amethyst_shard
+  Id: AMETHYST_SHARD
   Display: '&5&lSummoning Stone'
   Lore:
   - '&5&oI thought it was so obvious.'
@@ -18206,7 +18220,7 @@ SummoningStone:
   Options:
     PreventStacking: true
 SunandMoon:
-  Id: player_head
+  Id: PLAYER_HEAD
   Display: '&b&lSun and Moon'
   Lore:
   - '&7Sanctity I'
@@ -18325,7 +18339,7 @@ SwordoftheStars:
   - '&7Metabolism I'
   - '&7Crit Chance +20%'
   - '&7Crit Damage +200%'
-  - '&7Dodge Change +20%'
+  - '&7Dodge Chance +20%'
   - '&7Night Vision'
   - '&d&oIf the stars are the old chosen,'
   - '&d&othen what is the moon?'
@@ -18425,6 +18439,8 @@ TalesofTreasure:
       KnockbackResistance: 1
   Options:
     Unbreakable: true
+  Hide:
+  - HIDE_UNBREAKABLE
 TatteredCrossbow:
   Id: CROSSBOW
   Model: crossbow13
@@ -18706,7 +18722,7 @@ TheBeacon:
   Hide:
   - HIDE_UNBREAKABLE
 TheBlackHeartofThornwood:
-  Id: wither_rose
+  Id: WITHER_ROSE
   Display: '&b&lThe Black Heart of Thornwood'
   Lore:
   - '&b&oYou<&sq>re wicked in every way.'
@@ -18755,7 +18771,7 @@ TheCopperLantern:
   Model: trinket131
   Display: '&5&lThe Copper Lantern'
   Lore:
-  - '&7Dodge Change +10%'
+  - '&7Dodge Chance +10%'
   - '&5&oIt has an ideal thermal equilibrium!'
   - ''
   - '&9[Level 1]'
@@ -18891,7 +18907,7 @@ TheDreamcore:
   Model: trinket72
   Display: '&d&lThe Dreamcore'
   Lore:
-  - '&7Dodge Change +15%'
+  - '&7Dodge Chance +15%'
   - '&d&oA powerful tool and a horrible weapon.'
   - ''
   - '&9The effects of the first codex used on'
@@ -19301,7 +19317,7 @@ TheOtherSide:
   Display: '&b&lThe Other Side'
   Lore:
   - '&7Shielding I'
-  - '&7Regeneration I.'
+  - '&7Regeneration I'
   - '&b&oThink before you enter.'
   - ''
   - '&9[Level 1]'
@@ -20463,7 +20479,7 @@ TwitchingDoll:
   - '&9[All Classes]'
   - '&9[Trinket]'
   Attributes:
-    Offhand:
+    OffHand:
       KnockbackResistance: +1
       AttackSpeed: +1%
       MovementSpeed: +1%
@@ -20484,7 +20500,7 @@ UmbraetheShadow:
   - '&9[Light]'
   Enchantments:
   - DAMAGE_ALL:1
-  - SWEEPING_EDGE
+  - SWEEPING_EDGE:1
   Attributes:
     MainHand:
       Damage: 1
@@ -20538,7 +20554,7 @@ Unflinching:
   - '&5&oTry me.'
   - ''
   - '&9[Level 1]'
-  - '&9[All CLasses]'
+  - '&9[All Classes]'
   - '&9[Trinket]'
   Attributes:
     OffHand:
@@ -20625,7 +20641,7 @@ UnscathedBreastplate:
   - HIDE_UNBREAKABLE
   - HIDE_ARMOR_TRIM
 UntarnishedDiamond:
-  Id: ghast_tear
+  Id: GHAST_TEAR
   Model: trinket413
   Display: '&b&lUntarnished Diamond'
   Lore:
@@ -21219,7 +21235,7 @@ WaveRipper:
   Display: '&5&lWave Ripper'
   Lore:
   - '&7Swim Speed I'
-  - '&5Never turn your back on the ocean.'
+  - '&5&oNever turn your back on the ocean.'
   - ''
   - '&9[Level 1]'
   - '&9[Faithless]'
@@ -21242,7 +21258,7 @@ WaxLeggings:
   Display: '&5&lWax Leggings'
   Lore:
   - '&7Shielding I'
-  - '&7Dodge Change +10%'
+  - '&7Dodge Chance +10%'
   - '&5&oThey are the bee<&sq>s knees.'
   - ''
   - '&9[Level 1]'
@@ -21452,7 +21468,7 @@ WitchsFinger:
   Options:
     PreventStacking: true
 WolfsMask:
-  Id: player_head
+  Id: PLAYER_HEAD
   Display: '&5&lWolf<&sq>s Mask'
   Lore:
   - '&cCurse of Rage I'
