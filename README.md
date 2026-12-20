@@ -33,18 +33,17 @@ The site is static! That means that whatever YAML file is uploaded here is the o
 ## Key Code Components
 
 1. **Reading items (`common/items.js`)**
-   Loads the YAML with js-yaml and, for each item, works out:
-   - **Rarity** from the first color code of the `Display` name (`&2` Uncommon, `&1` Rare, `&5` Epic, `&b` Unique, `&d` Exotic, `&6` Legendary).
-   - **Level, Class and Type** from the bracket tags at the end of the lore: `&9[Level 1]`, `&9[Undead]`, `&9[Heavy]`, plus the optional `&9[&dExotic &9Exclusive]`. Comma-separated tags (`Dreadnaught, Faithless`) count as each of those.
+   Loads the YAML with js-yaml. For each item, parses
+   - Rarity, assumed the first color code of the `Display` name
+   - Level, Class and Type: read from the bracket tags at the end of the lore: `&9[Level 1]`, `&9[Undead]`, `&9[Heavy]`, etc.
 
-   The item itself is kept exactly as written, and generated items are copies of it, so fields the tools don't know about (banner layers, consumables, sets, ability text) come through untouched.
-
-   If the YAML repeats a key inside an item (e.g. two `Options:` sections), the page still loads but shows a red warning with the line number. Only the last copy of the key is used.
+   If the YAML repeats a key inside an item, the page still loads but shows a red warning with the line number.
 
 2. **Scaling (`common/scaling.js`)**
-   The scaling chart is the `SCALING_CHART` table at the top of the file. Each stat has one entry per level 0–7; `[min, max]` is rolled as a random whole number in that range.
-   - Only items whose lore says `[Level 1]` are scaled. Items fixed at another level are output unchanged.
-   - Only **placeholders** are replaced: attributes equal to `1` / `+1` / `-1`, and the Sharpness, Power and Protection enchantments at level 1 (old and new names). A `-1` keeps its sign.
+   The scaling chart is the table at the top of the file. Each stat has an entry for each level. If there's a range,
+   we just pick a random number in that range.
+   - Only items whose lore says `[Level 1]` are scaled. Items starting at another level are unchanged.
+   - Only placeholders are replaced: attributes equal to `1` / `+1` / `-1`, and the Sharpness, Power and Protection enchantments at level 1. A `-1` stays negative.
    - Everything else is a fixed value and is kept as written (e.g. `AttackSpeed: -35%`, `Luck: 3`, Smite, Fire Protection).
 
    | Chart column                   | Scales                                                |
@@ -64,28 +63,14 @@ The site is static! That means that whatever YAML file is uploaded here is the o
 ## Updating the items
 
 1. Replace `data/GrindPool.yml` with the new file.
-2. Optionally run `grindpool_audit.ipynb` to spot typos (value counts per field, plus a checklist of flagged items).
+2. Optionally run `grindpool_audit.ipynb` to spot typos.
 3. Open the randomizer and check the status line under the title for warnings.
-
-## Development Notes
-
-The page loads the YAML with `fetch`, which browsers block when opening the HTML file directly (`file://`). To test locally, serve the folder:
-
-```bash
-python3 -m http.server 8000
-```
-
-then open http://localhost:8000/randomizer/.
-
-The frontend uses js-yaml (via CDN). The audit notebook uses pandas and PyYAML.
-
-The `?v=4` on the script tags in `randomizer/index.html` forces browsers to fetch new copies; bump it when you change the scripts.
 
 ## Archive
 
 `archive/` holds the old setup and earlier working files, kept for reference:
 
-- `yaml_to_csv.py`, `new_yaml_parser.py` and their CSV outputs: the old YAML ➝ CSV ➝ web pipeline.
-- `item-creator/`: the form-based item builder (still reads the old CSV format).
+- `yaml_to_csv.py`, `new_yaml_parser.py` and their CSV outputs.
+- `item-creator/`: the form-based item builder.
 - `convert_yaml.py` and the `forellen*.yml` files: the one-off cleanup script and its inputs/outputs.
 - Older item files (`ExampleItems.yml`, `ellenItems.yml`, `itemTemplates.yml`), notes (`ellenIdeas.txt`) and notebooks (`tester.ipynb`, `ian_progress.ipynb`).
