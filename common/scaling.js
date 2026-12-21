@@ -6,7 +6,10 @@
 //      - attributes whose value is exactly 1, +1 or -1
 //      - the enchantments listed in ENCHANT_COLUMN below, when they're at level 1
 //    Everything else (e.g. AttackSpeed -35%, Luck 3) is a fixed value and is kept as written.
-//  * A placeholder keeps its sign: -1 becomes minus the rolled number.
+//  * A placeholder keeps its sign: -1 becomes minus the scaled number.
+//  * Nothing is random: the same item at the same level always gets the same values.
+//    Where the chart has a range, the item's rarity decides which value in it is used
+//    (see RARITY_STEP below).
 
 (function () {
   const MAX_LEVEL = 7;
@@ -87,13 +90,39 @@
     EntityInteractionRange: "reach",
   };
 
-  // Picks the value for one chart cell: a random whole number in [min, max], or the number itself.
-  function roll(cell, rng) {
-    if (Array.isArray(cell)) {
-      const [min, max] = cell; // unpack [min, max] into two names
-      return min + Math.floor(rng() * (max - min + 1));
+  // Each range in the chart holds five evenly spaced values, one per rarity.
+  // This is the position in the range: 0 = the lowest value, 4 = the highest.
+  // e.g. [1, 5] -> 1, 2, 3, 4, 5 and [20, 30] -> 20, 23, 25, 28, 30
+  // Legendary isn't here because it borrows Rare's value from the next level up (see chartValue).
+  const RARITY_STEP = {
+    Uncommon: 0, // green
+    Rare: 1, // blue
+    Epic: 2, // purple
+    Unique: 3, // aqua
+    Exotic: 4, // pink
+  };
+  const TOP_STEP = 4;
+
+  // Looks up the value for one chart column, for an item of this rarity and level.
+  // Columns without a range (e.g. health) give every rarity the same number, except that
+  // Legendary still reads the next level's row.
+  function chartValue(column, level, rarity) {
+    let row = level;
+    let step = RARITY_STEP[rarity];
+    if (rarity === "Legendary") {
+      if (level < MAX_LEVEL) {
+        row = level + 1;
+        step = RARITY_STEP.Rare;
+      } else {
+        step = TOP_STEP; // there's no row after the last level, so use the top of the last one
+      }
     }
-    return cell;
+
+    const cell = SCALING_CHART[column][row];
+    if (!Array.isArray(cell)) return cell;
+    const [min, max] = cell; // unpack [min, max] into two names
+    // Values between whole numbers are rounded, with halves going up (22.5 -> 23).
+    return Math.round(min + ((max - min) * step) / TOP_STEP);
   }
 
   // Is this value a placeholder? Returns 1 for 1 / +1, -1 for -1, and 0 for anything else
@@ -113,7 +142,7 @@
   //             { what: 'Feet Armor', slot: 'Feet', attribute: 'Armor', from: 1, to: 72 }
   //             { what: 'PROTECTION', enchantment: 'PROTECTION', from: 1, to: 105 }
   // The original item is never modified.
-  function scaleItem(item, level, rng = Math.random) {
+  function scaleItem(item, level) {
     const raw = structuredClone(item.raw); // a full copy we can change freely
     const changes = [];
 
@@ -123,6 +152,11 @@
         item.level == null
           ? "This item has no readable [Level N] line, so it was left unchanged."
           : `This item is fixed at Level ${item.level}, so it was left unchanged.`;
+      return { raw, scaled: false, note, changes };
+    }
+    // The rarity decides the values, so an item without a known one can't be scaled.
+    if (!(item.rarity in RARITY_STEP) && item.rarity !== "Legendary") {
+      const note = "This item's rarity is unclear, so it was left unchanged.";
       return { raw, scaled: false, note, changes };
     }
     if (!(level >= 0 && level <= MAX_LEVEL))
@@ -135,21 +169,32 @@
         const column = ATTRIBUTE_COLUMN[attr];
         const sign = placeholderSign(value);
         if (!column || !sign) continue; // not in the chart, or not a placeholder: leave it
-        const newValue = sign * roll(SCALING_CHART[column][level], rng);
+        const newValue = sign * chartValue(column, level, item.rarity);
         attrs[attr] = newValue;
-        changes.push({ what: `${slot} ${attr}`, slot, attribute: attr, from: value, to: newValue });
+        changes.push({
+          what: `${slot} ${attr}`,
+          slot,
+          attribute: attr,
+          from: value,
+          to: newValue,
+        });
       }
     }
 
     // Enchantments are a list like ['DAMAGE_ALL:1', 'FIRE_ASPECT:1'].
-    // Build a new list where each chart enchantment at level 1 gets a rolled level.
+    // Build a new list where each chart enchantment at level 1 gets its scaled level.
     if (Array.isArray(raw.Enchantments)) {
       raw.Enchantments = raw.Enchantments.map((str) => {
         const e = RPGItems.parseEnchant(str);
         const column = ENCHANT_COLUMN[e.name.toUpperCase()];
         if (!column || e.level !== 1) return str; // not in the chart, or not level 1: keep as written
-        e.level = roll(SCALING_CHART[column][level], rng);
-        changes.push({ what: e.name, enchantment: e.name, from: 1, to: e.level });
+        e.level = chartValue(column, level, item.rarity);
+        changes.push({
+          what: e.name,
+          enchantment: e.name,
+          from: 1,
+          to: e.level,
+        });
         return RPGItems.formatEnchant(e); // written back in the original 'NAME:N' or 'NAME N' style
       });
     }
@@ -163,6 +208,7 @@
   window.RPGScaling = {
     scaleItem,
     SCALING_CHART,
+    RARITY_STEP,
     ENCHANT_COLUMN,
     ATTRIBUTE_COLUMN,
     MAX_LEVEL,
