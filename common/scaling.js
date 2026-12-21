@@ -81,7 +81,7 @@
     PROTECTION_ENVIRONMENTAL: "protection",
   };
 
-  // Which chart column each attribute uses.
+  // Which chart column each attribute uses. Weapon damage is the exception: see attributeColumn.
   const ATTRIBUTE_COLUMN = {
     Damage: "extraDamage",
     Armor: "armor",
@@ -89,6 +89,15 @@
     Health: "health",
     EntityInteractionRange: "reach",
   };
+
+  // Finds the chart column for an attribute in a slot.
+  // Damage in the main hand is a weapon's own damage, so it uses the Sharpness/Damage column and
+  // always equals the weapon's Sharpness. Damage in any other slot (armor, trinkets, shields, ...)
+  // is a bonus on top of the weapon, so it uses the Extra Damage column.
+  function attributeColumn(slot, attr) {
+    if (slot === "MainHand" && attr === "Damage") return "sharpness";
+    return ATTRIBUTE_COLUMN[attr];
+  }
 
   // Each range in the chart holds five evenly spaced values, one per rarity.
   // This is the position in the range: 0 = the lowest value, 4 = the highest.
@@ -166,7 +175,7 @@
     // Go through every slot, then every attribute in that slot.
     for (const [slot, attrs] of Object.entries(raw.Attributes || {})) {
       for (const [attr, value] of Object.entries(attrs || {})) {
-        const column = ATTRIBUTE_COLUMN[attr];
+        const column = attributeColumn(slot, attr);
         const sign = placeholderSign(value);
         if (!column || !sign) continue; // not in the chart, or not a placeholder: leave it
         const newValue = sign * chartValue(column, level, item.rarity);
